@@ -303,7 +303,7 @@ v_html = table(visib,
                 ('runs', 'Relevés'), ('date', 'Date')],
                vcell, ['query', 'moteur', 'sources_citees'], ['moteur']) or missing(
     'Visibilité dans les réponses IA',
-    'Aucun relevé. Lancer geo-citations (30 relevés minimum par requête et par moteur, coût à valider avant). '
+    'Aucun relevé (30 relevés minimum par requête et par moteur, coût à valider avant). '
     'Tant qu\'il n\'y a pas de relevé, aucun chiffre de visibilité ne doit être présenté.')
 
 if visib:

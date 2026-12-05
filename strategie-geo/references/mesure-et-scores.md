@@ -84,7 +84,7 @@ Deux règles de mesure :
 - **Minimum 30 relevés par requête et par moteur.** La variance d'une réponse générée à l'autre est forte. En dessous de 30, l'écrire explicitement : ce n'est pas un échantillon crédible.
 - **Aucun chiffre de visibilité sans relevé réel.** Sans relevé, le livrable décrit le protocole et laisse les cases vides. Il n'estime pas.
 
-L'outil de relevé est `geo-citations`. Chaque relevé coûte des appels payants : annoncer le calcul (requêtes × moteurs × runs) et attendre la validation avant de lancer.
+Chaque relevé coûte des appels payants : annoncer le calcul (requêtes × moteurs × runs) et attendre la validation avant de lancer.
 
 ## 5. Citation Engineering, la boucle d'action
 
