@@ -1,73 +1,82 @@
 # Seitenportfolios nach Geschäftsmodell
 
-Die Zahlen sind Ausgangswerte. Die tatsächliche Seitenzahl eines Moduls ergibt sich aus der Zahl der Einträge, für die **sowohl** Material als auch Nachweis vorliegen. Dreißig dokumentierte Integrationen ergeben dreißig Seiten. Acht Integrationen ergeben acht Seiten, nicht zwanzig.
+Dieses Dokument legt fest, in welcher Reihenfolge Seiten entstehen und wonach sich ihre Zahl richtet. Es gibt keine Zielzahlen vor. Dreißig dokumentierte Integrationen können dreißig Seiten rechtfertigen, acht Integrationen höchstens acht.
+
+## Vorgehen
+
+1. **Bestand zuerst.** Jede bestehende Seite erhält eine Entscheidung aus Schritt 5: beibehalten, ausbauen, zusammenführen.
+2. **Neue Seiten nur bei der Entscheidung ERSTELLEN.** Voraussetzung ist eine eigenständige Intention, die keine bestehende Seite abdeckt.
+3. **Kannibalisierung prüfen**, bevor produziert wird (`mesure-et-scores.md`, Abschnitt 2).
+4. **In Etappen arbeiten.** Je Etappe nur so viele Seiten planen, wie das Unternehmen mit Nachweisen versehen, fachlich prüfen und aktuell halten kann. Diese Kapazität beim Kunden erfragen.
+5. **Erst messen, dann erweitern.** Ein Modul wird ausgebaut, wenn seine ersten Seiten indexiert sind und Zugriffe, Zitate oder Anfragen bringen.
+
+Im 90-Tage-Plan zählen neue Seiten zu den höchstens zehn Maßnahmen. Sie kommen nicht zusätzlich hinzu.
+
+Die folgenden Reihenfolgen sind Erfahrungswerte und damit Hypothesen. Eigene Daten des Kunden gehen vor.
 
 ## Standard
 
-| Modul | Seiten |
-|---|---|
-| Fragen / Antworten | 50 |
-| Anwendungsfälle | 20 |
-| Vergleiche | 10 |
-| Alternativen | 10 |
-| Integrationen | 20 |
+| Rang | Modul | Die Zahl richtet sich nach |
+|---|---|---|
+| 1 | Anwendungsfälle | Fällen mit Kundennachweis |
+| 2 | Vergleiche und Alternativen | Tools, die Käufer nachweislich gegenüberstellen |
+| 3 | Integrationen | vorhandenen, dokumentierten Integrationen |
+| 4 | Fragen / Antworten | eigenständigen Fragen, die keine Angebotsseite beantworten kann |
 
 ## B2B-SaaS
 
-| Modul | Seiten | Warum |
-|---|---|---|
-| Fragen / Antworten | 40 | die Grundlage für Zitate |
-| Anwendungsfälle | 20 | einer je Persona und je bedienter Branche |
-| Vergleiche | 15 | die Kategorie hat einen Namen, die Käufer vergleichen |
-| Alternativen | 15 | hohe Wechselabsicht |
-| Integrationen | 30 | jeder Konnektor ist eine eigenständige Entität |
-| Sicherheit und Compliance | 10 | Kaufauslöser bei Großkunden |
-
-Produktionsreihenfolge: zuerst Integrationen und Alternativen (kurzer Zitationsweg, hohe Intention), dann Sicherheit, dann Anwendungsfälle, zuletzt Fragen und Antworten als Auffüllung.
+| Rang | Modul | Die Zahl richtet sich nach | Warum |
+|---|---|---|---|
+| 1 | Integrationen | vorhandenen Konnektoren mit Dokumentation | jeder Konnektor ist eine eigenständige Entität |
+| 2 | Alternativen | Tools, von denen Kunden tatsächlich gewechselt sind | hohe Wechselabsicht |
+| 3 | Vergleiche | Tools, die in Vertriebsgesprächen genannt werden | die Kategorie hat einen Namen, die Käufer vergleichen |
+| 4 | Sicherheit und Compliance | Anforderungen aus Einkaufsprüfungen | Kaufauslöser bei Großkunden |
+| 5 | Anwendungsfälle | Personas und Branchen mit Kundennachweis | zeigt die Lösung im Kontext |
+| 6 | Fragen / Antworten | übrigen eigenständigen Fragen | Ergänzung, kein Selbstzweck |
 
 ## Marktplatz
 
-| Modul | Seiten |
-|---|---|
-| Kategorieseiten | 50 |
-| Anwendungsfälle | 100 |
-| Vergleiche | 30 |
-| Standortseiten | 20 |
+| Rang | Modul | Die Zahl richtet sich nach |
+|---|---|---|
+| 1 | Kategorieseiten | Kategorien mit ausreichendem Angebot |
+| 2 | Standortseiten | Orten mit eigenem Angebot und eigenen Inhalten |
+| 3 | Anwendungsfälle | Fällen, die sich von einer Kategorie klar unterscheiden |
+| 4 | Vergleiche | Alternativen, die Nutzer nachweislich prüfen |
 
-Das Volumen entsteht aus der Kombinatorik. Das Risiko entsteht aus der Kannibalisierung: Phase 11 vor der Produktion durchlaufen, nicht danach.
+Kategorien, Orte und Anwendungsfälle nicht automatisch miteinander kombinieren. Seiten, die sich nur im Orts- oder Kategorienamen unterscheiden, nicht erstellen.
 
 ## Beratung und Dienstleistungen
 
-| Modul | Seiten |
-|---|---|
-| Problemseiten | 30 |
-| Leistungsseiten | 30 |
-| Branchenseiten | 20 |
-| Fallstudien | 20 |
-| Erklärende Seiten | 50 |
+| Rang | Modul | Die Zahl richtet sich nach |
+|---|---|---|
+| 1 | Fallstudien | Mandaten mit Freigabe des Kunden, sonst anonymisiert |
+| 2 | Leistungsseiten | tatsächlich verkauften Leistungen, eine Seite je Leistung |
+| 3 | Branchenseiten | Branchen mit mindestens einem eigenen Nachweis |
+| 4 | Problemseiten | Problemen, die in Erstgesprächen wiederkehren |
+| 5 | Erklärende Seiten | Fragen, zu denen eigene Praxiserfahrung vorliegt |
 
-Hier ist der Nachweis der Engpass: Ohne namentliche Fallstudien sind die Leistungsseiten nur Versprechen. Zuerst die Fallstudien produzieren, danach die Leistungsseiten.
+Hier ist der Nachweis der Engpass: Ohne Fallstudien sind die Leistungsseiten nur Versprechen. Zuerst die Fallstudien erstellen, danach die bestehenden Leistungsseiten ausbauen. Für eine Einzelberatung genügt oft eine kleine Zahl gut belegter Seiten.
 
 ## E-Commerce
 
-| Modul | Seiten |
-|---|---|
-| Kategorieseiten | 30 |
-| Kaufratgeber | 30 |
-| Produktvergleiche | 20 |
-| Problemseiten | 20 |
-| Fragen / Antworten | 40 |
+| Rang | Modul | Die Zahl richtet sich nach |
+|---|---|---|
+| 1 | Kaufratgeber | Produktgruppen mit Beratungsbedarf |
+| 2 | Kategorieseiten | tatsächlichem Sortiment |
+| 3 | Produktvergleiche | Produkten, die Kunden gegenüberstellen und die selbst geprüft wurden |
+| 4 | Problemseiten | Problemen aus Kundendienst und Retouren |
+| 5 | Fragen / Antworten | Fragen, die auf die Produktseite nicht passen |
 
-Generierte Antworten zum Thema Kauf greifen auf Ratgeber und Tests zurück, nicht auf Produktseiten. Der Kaufratgeber ist das Modul mit dem höchsten Ertrag.
+Arbeitshypothese: Generierte Antworten zum Thema Kauf greifen eher auf Ratgeber und Tests zurück als auf Produktseiten. Mit der eigenen Erhebung prüfen.
 
 ## Medien und Verlage
 
-| Modul | Seiten |
-|---|---|
-| Konzeptseiten | 50 |
-| Eigene Studien | 5 bis 10 |
-| Datenseiten | 20 |
-| Dossiers | 10 |
+| Rang | Modul | Die Zahl richtet sich nach |
+|---|---|---|
+| 1 | Eigene Studien | verfügbaren Datensätzen mit veröffentlichter Methode |
+| 2 | Datenseiten | Datenreihen, die laufend gepflegt werden |
+| 3 | Dossiers | Themen mit dauerhafter redaktioneller Betreuung |
+| 4 | Konzeptseiten | Begriffen, zu denen eigene Expertise besteht |
 
 Das einzige Modell, bei dem das Daten-Asset an erster Stelle steht: Es löst das Zitat durch Dritte aus.
 

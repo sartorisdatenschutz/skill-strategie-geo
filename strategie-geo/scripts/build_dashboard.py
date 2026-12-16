@@ -2,7 +2,7 @@
 """Eigenständiges HTML-Dashboard der GEO-Strategie.
 
 Liest die CSV-/JSON-Dateien aus <projekt>/data/ und erzeugt <projekt>/dashboard.html
-(eine einzige Datei, offline zu öffnen, ohne Netzwerk außer für die Schrift Geist).
+(eine einzige Datei, offline zu öffnen, ohne Netzwerkzugriff).
 
 Aufruf:
     python3 build_dashboard.py <projektordner> "Name der Marke"
@@ -14,18 +14,25 @@ werden auf Deutsch, Französisch und Englisch erkannt (ja/oui/yes, hoch/haute/hi
   data/entity.json     {"marque","produit","categorie","icp","marche","langues",
                         "differenciateurs":[{"claim","preuve","statut"}],
                         "limites":[...], "acteurs":{"directs":[],"indirects":[],"alternatives":[]}}
-  data/queries.csv     query,intention,priorite,brand_fit,chemin_citation,type_page,cluster,justification
+  data/queries.csv     query,intention,priorite,chemin_citation,type_page,cluster,justification
   data/pages.csv       slug,titre,type,cluster,requete_cible,priorite,impact,effort,preuves_requises,bloque_par,statut
   data/proof.csv       affirmation,page,source,url_source,type,confiance,risque,action
   data/authority.csv   cible,type,pourquoi,sujet,preuve_a_fournir,angle,contact,statut
   data/data_assets.csv nom,question,dataset,methodologie,frequence,angle_presse,statut
-  data/visibility.csv  query,moteur,mentionnee,recommandee,citee,position,sources_citees,runs,date
+  data/visibility.csv  query,moteur,mode,mentionnee,recommandee,citee,position,sources_citees,runs,date
+                       (aus erhebung.py; Zählwerte wie „12 von 30“ oder ja/nein)
+
+CSV-Dateien dürfen Komma, Semikolon oder Tabulator als Trennzeichen verwenden.
+Fehlen Pflichtspalten, wird die Datei mit einer Warnung ausgelassen.
 
 Kein Wert wird aus dem Nichts berechnet: Die Zähler zählen nur tatsächlich
 vorhandene Zeilen. Eine fehlende Datei wird als „nicht erhoben“ angezeigt.
 """
-import csv, html, json, os, sys
+import html, json, os, sys
 from datetime import date
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tabellen import anteil, ja_nein, lies_csv, warnung, wilson, zaehlwert  # noqa: E402
 
 ROOT = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else '.')
 BRAND = sys.argv[2] if len(sys.argv) > 2 else os.path.basename(ROOT.rstrip('/'))
@@ -39,12 +46,8 @@ def esc(s):
     return html.escape(str(s) if s is not None else '')
 
 
-def read_csv(name):
-    p = os.path.join(DATA, name)
-    if not os.path.exists(p):
-        return None
-    with open(p, encoding='utf-8') as f:
-        return [r for r in csv.DictReader(f) if any((v or '').strip() for v in r.values())]
+def read_csv(name, *pflicht):
+    return lies_csv(os.path.join(DATA, name), pflicht)
 
 
 def read_json(name):
@@ -54,7 +57,8 @@ def read_json(name):
     try:
         with open(p, encoding='utf-8') as f:
             return json.load(f)
-    except Exception:
+    except ValueError as e:
+        warnung(f'{name} ist kein gültiges JSON und wurde ausgelassen: {e}')
         return None
 
 
@@ -74,12 +78,12 @@ def tierce(v):
 
 
 entity = read_json('entity.json')
-queries = read_csv('queries.csv')
-pages = read_csv('pages.csv')
-proof = read_csv('proof.csv')
-authority = read_csv('authority.csv')
-assets = read_csv('data_assets.csv')
-visib = read_csv('visibility.csv')
+queries = read_csv('queries.csv', 'query', 'intention', 'priorite')
+pages = read_csv('pages.csv', 'titre', 'type', 'priorite')
+proof = read_csv('proof.csv', 'affirmation', 'type', 'confiance')
+authority = read_csv('authority.csv', 'cible', 'type')
+assets = read_csv('data_assets.csv', 'nom', 'question')
+visib = read_csv('visibility.csv', 'query', 'moteur', 'mentionnee', 'citee')
 
 C = dict(
     bg='#fbf9f4', panel='#ffffff', line='rgba(16,20,34,.09)', txt='#101422',
@@ -90,7 +94,7 @@ C = dict(
 PRIO = {'P0': C['bad'], 'P1': C['accent'], 'P2': C['faint'],
         'P3': C['faint']}
 CONF = {'haute': C['good'], 'high': C['good'], 'moyenne': C['warn'],
-        'medium': C['warn'], 'faible': C['bad'], 'low': C['bad'],
+        'medium': C['warn'], 'faible': C['bad'], 'basse': C['bad'], 'low': C['bad'],
         'hoch': C['good'], 'mittel': C['warn'], 'niedrig': C['bad'], 'gering': C['bad']}
 
 
@@ -105,12 +109,34 @@ def missing(what, how):
 
 
 def yesno(v):
-    v = (v or '').strip().lower()
-    if v in ('ja', 'oui', 'yes', 'true', '1'):
-        return f'<span class="dot ok"></span>ja'
-    if v in ('nein', 'non', 'no', 'false', '0'):
-        return f'<span class="dot no"></span>nein'
-    return '<span class="muted">k. A.</span>'
+    z = zaehlwert(v)
+    if z:
+        k, n = z
+        if n < 30:
+            return f'{k} von {n}'
+        u, o = wilson(k, n)
+        return (f'{k} von {n}<div class="muted">{k / n * 100:.0f} % '
+                f'({u * 100:.0f}–{o * 100:.0f} %)</div>')
+    j = ja_nein(v)
+    if j is None:
+        return '<span class="muted">k. A.</span>'
+    return f'<span class="dot {"ok" if j else "no"}"></span>{"ja" if j else "nein"}'
+
+
+BESTAETIGT = {'bestätigt', 'verifiziert', 'belegt', 'geprüft', 'nachweis verfügbar',
+              'vérifié', 'prouvé', 'verified', 'ok'}
+
+
+def status_farbe(st):
+    """Grün nur bei ausdrücklicher Bestätigung; Unbekanntes bleibt neutral."""
+    s = st.strip(' []').lower()
+    if s in BESTAETIGT:
+        return C['good']
+    if any(m in s for m in ('nicht', 'erstellen', 'beschaffen', 'non ', 'produire')):
+        return C['bad']
+    if any(m in s for m in ('zu prüfen', 'à vérifier', 'offen', 'hypothese')):
+        return C['warn']
+    return C['faint']
 
 
 # ---------- Zusammenfassung ----------
@@ -140,18 +166,28 @@ else:
 if proof is not None:
     third = sum(1 for r in proof if tierce(r.get('type')))
     weak = sum(1 for r in proof if (r.get('confiance') or '').strip().lower()
-               in ('niedrig', 'gering', 'faible', 'low'))
+               in ('niedrig', 'gering', 'faible', 'basse', 'low'))
     kpis.append(('Erfasste Aussagen', len(proof),
                  f'{third} durch Drittquelle gestützt · {weak} mit niedrigem Vertrauen'))
 else:
     kpis.append(('Erfasste Aussagen', 'k. A.', 'proof.csv fehlt'))
 
 if visib is not None and visib:
-    tot = len(visib)
-    men = sum(1 for r in visib if (r.get('mentionnee') or '').lower().startswith(('j', 'o', 'y')))
-    cit = sum(1 for r in visib if (r.get('citee') or '').lower().startswith(('j', 'o', 'y')))
-    kpis.append(('Erhebungen zur KI-Sichtbarkeit', tot,
-                 f'{men}/{tot} erwähnt · {cit}/{tot} als Quelle zitiert'))
+    gez = [r for r in visib if zaehlwert(r.get('mentionnee')) or zaehlwert(r.get('citee'))]
+    if gez:
+        def summe(key):
+            z = [x for x in (zaehlwert(r.get(key)) for r in gez) if x]
+            return f'{sum(k for k, _ in z)} von {sum(n for _, n in z)}' if z else 'k. A.'
+        rest = len(visib) - len(gez)
+        kpis.append(('Anfragen je Suchmaschine erhoben', len(visib),
+                     f'{summe("mentionnee")} Antworten mit Erwähnung · {summe("citee")} mit Zitat'
+                     + (f' · {rest} Zeilen ohne Zählwerte' if rest else '')))
+    else:
+        tot = len(visib)
+        men = sum(ja_nein(r.get('mentionnee')) is True for r in visib)
+        cit = sum(ja_nein(r.get('citee')) is True for r in visib)
+        kpis.append(('Erhebungen zur KI-Sichtbarkeit', tot,
+                     f'{men}/{tot} erwähnt · {cit}/{tot} als Quelle zitiert'))
 else:
     kpis.append(('Erhebungen zur KI-Sichtbarkeit', 'k. A.',
                  'keine Erhebung zur KI-Sichtbarkeit'))
@@ -182,7 +218,7 @@ if entity:
         dh = '<table class="t"><thead><tr><th>Alleinstellungsmerkmal</th><th>Nachweis</th><th>Status</th></tr></thead><tbody>'
         for d in diffs:
             st = (d.get('statut') or '').strip()
-            col = C['bad'] if any(m in st.upper() for m in ('NICHT', 'ERSTELLEN', 'NON', 'PRODUIRE')) else C['good']
+            col = status_farbe(st)
             dh += (f'<tr><td>{esc(d.get("claim"))}</td><td class="muted">{esc(d.get("preuve"))}</td>'
                    f'<td>{chip(st or "k. A.", col)}</td></tr>')
         dh += '</tbody></table>'
@@ -192,7 +228,7 @@ if entity:
                    + (f'<div class="card"><h3>Alleinstellungsmerkmale und Nachweise</h3>{dh}</div>' if dh else '')
                    + (f'<div class="card"><h3>Offen benannte Grenzen</h3>{lh}</div>' if lh else ''))
 else:
-    entity_html = missing('Entitätskarte', 'data/entity.json ausfüllen (Phase 1).')
+    entity_html = missing('Entitätskarte', 'data/entity.json ausfüllen (Schritt 1).')
 
 
 def table(rows, cols, cellfn=None, searchkeys=None, filters=None):
@@ -218,24 +254,16 @@ def table(rows, cols, cellfn=None, searchkeys=None, filters=None):
 def qcell(k, v, r):
     if k == 'priorite':
         return chip(v or 'k. A.', PRIO.get(v.upper(), C['faint']))
-    if k == 'brand_fit':
-        try:
-            n = float(v)
-        except (TypeError, ValueError):
-            return None
-        col = C['good'] if n >= 8 else (C['accent'] if n >= 5 else C['faint'])
-        return (f'<span class="bar"><i style="width:{min(100, n * 10):.0f}%;background:{col}"></i></span>'
-                f'<span class="bn">{esc(v)}</span>')
     return None
 
 
 q_html = table(queries,
                [('query', 'Anfrage'), ('intention', 'Intention'), ('priorite', 'Priorität'),
-                ('brand_fit', 'Passung'), ('chemin_citation', 'Zitationsweg'),
+                ('chemin_citation', 'Zitationsweg'),
                 ('type_page', 'Modul'), ('cluster', 'Cluster')],
                qcell, ['query', 'intention', 'cluster', 'type_page'],
                ['priorite', 'intention']) or missing(
-    'Anfrage-Universum', 'data/queries.csv erstellen (Phase 2).')
+    'Anfrage-Universum', 'data/queries.csv erstellen (Schritt 3).')
 
 
 def pcell(k, v, r):
@@ -256,7 +284,7 @@ p_html = table(pages,
                 ('statut', 'Status')],
                pcell, ['titre', 'type', 'cluster', 'requete_cible', 'statut'],
                ['priorite', 'type', 'statut']) or missing(
-    'Inhaltsportfolio', 'data/pages.csv erstellen (Phasen 4 und 17).')
+    'Inhaltsportfolio', 'data/pages.csv erstellen (Schritt 5).')
 
 
 def prcell(k, v, r):
@@ -276,14 +304,14 @@ pr_html = table(proof,
                  ('action', 'Maßnahme')],
                 prcell, ['affirmation', 'page', 'source', 'action'],
                 ['confiance', 'type']) or missing(
-    'Proof Map', 'data/proof.csv erstellen (Phasen 7 und 8).')
+    'Proof Map', 'data/proof.csv erstellen (Schritt 6).')
 
 a_html = table(authority,
                [('cible', 'Ziel'), ('type', 'Typ'), ('pourquoi', 'Warum es relevant ist'),
                 ('sujet', 'Thema'), ('preuve_a_fournir', 'Zu liefernder Nachweis'),
                 ('angle', 'Ansatz'), ('statut', 'Status')],
                None, ['cible', 'type', 'sujet', 'angle'], ['type', 'statut']) or missing(
-    'Plan für Autorität durch Dritte', 'data/authority.csv erstellen (Phase 10).')
+    'Plan für Autorität durch Dritte', 'data/authority.csv erstellen (Schritt 8).')
 
 as_html = table(assets,
                 [('nom', 'Asset'), ('question', 'Beantwortete Frage'),
@@ -301,24 +329,39 @@ def vcell(k, v, r):
             n = int(v)
         except ValueError:
             return None
-        return chip(v, C['good'] if n >= 30 else C['bad'])
+        return chip(v, C['good'] if n >= 30 else C['warn'])
     return None
 
 
 v_html = table(visib,
-               [('query', 'Anfrage'), ('moteur', 'Suchmaschine'), ('mentionnee', 'Erwähnt'),
+               [('query', 'Anfrage'), ('moteur', 'Suchmaschine'), ('mode', 'Weg'), ('mentionnee', 'Erwähnt'),
                 ('recommandee', 'Empfohlen'), ('citee', 'Als Quelle zitiert'),
-                ('position', 'Position'), ('sources_citees', 'Stattdessen zitierte Quellen'),
-                ('runs', 'Erhebungen'), ('date', 'Datum')],
+                ('position', 'Position'), ('sources_citees', 'Zitierte Quellen'),
+                ('acteurs_cites', 'Genannte Namen'), ('runs', 'Gültige Antworten'), ('date', 'Datum')],
                vcell, ['query', 'moteur', 'sources_citees'], ['moteur']) or missing(
     'Sichtbarkeit in KI-Antworten',
-    'Keine Erhebung (mindestens 30 Erhebungen je Anfrage und Suchmaschine, Kosten vorab freigeben). '
+    'Keine Erhebung. Bogen mit scripts/erhebung.py anlegen, Aufwand vorab freigeben lassen. '
     'Solange keine Erhebung vorliegt, darf keine Sichtbarkeitszahl genannt werden.')
 
 if visib:
-    v_html = ('<div class="note">Eine Quote ist erst ab 30 Erhebungen je Anfrage und '
-              'Suchmaschine aussagekräftig. Rote Werte in der Spalte „Erhebungen“ liegen darunter: '
-              'Das sind keine belastbaren Stichproben.</div>' + v_html)
+    panel = ''
+    for m, mode in dict.fromkeys(((r.get('moteur') or '').strip(), (r.get('mode') or '').strip())
+                                 for r in visib):
+        teil = [r for r in visib if ((r.get('moteur') or '').strip(),
+                                     (r.get('mode') or '').strip()) == (m, mode)]
+        if any(zaehlwert(r.get(k)) for r in teil for k in ('mentionnee', 'recommandee', 'citee')):
+            panel += (f'<tr><td>{esc(m)}{esc(" (" + mode + ")") if mode else ""}</td><td>{len(teil)}</td>'
+                      + ''.join(f'<td>{esc(anteil([r.get(k) for r in teil]))}</td>'
+                                for k in ('mentionnee', 'recommandee', 'citee')) + '</tr>')
+    if panel:
+        panel = ('<h3 class="sec">Quote über das Panel</h3><table class="t"><thead><tr>'
+                 '<th>Suchmaschine</th><th>Anfragen</th><th>Erwähnt</th><th>Empfohlen</th>'
+                 '<th>Als Quelle zitiert</th></tr></thead><tbody>' + panel + '</tbody></table>'
+                 '<h3 class="sec">Je Anfrage</h3>')
+    v_html = ('<div class="note">Eine Quote für eine einzelne Anfrage wird erst ab 30 gültigen '
+              'Antworten je Suchmaschine ausgewiesen. Werte darunter sind Beobachtungen und zählen '
+              'nur für die Quote über das Panel. Intervalle: 95 %, nur Zufallsstreuung der Antworten.'
+              '</div>' + panel + v_html)
 
 TABS = [('synthese', 'Zusammenfassung', entity_html),
         ('requetes', 'Anfragen', q_html),
@@ -338,19 +381,16 @@ HTML = f"""<!doctype html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GEO-Strategie · {esc(BRAND)}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{{box-sizing:border-box}}
 body{{margin:0;background:{C['bg']};color:{C['txt']};
- font:15px/1.55 Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  -webkit-font-smoothing:antialiased}}
 .wrap{{max-width:1360px;margin:0 auto;padding:0 28px 80px}}
 header{{padding:52px 0 26px}}
 h1{{font-size:34px;letter-spacing:-.02em;margin:0 0 6px;font-weight:600}}
 .sub{{color:{C['muted']};font-size:14px}}
-.mono{{font-family:Geist Mono,ui-monospace,monospace;font-size:12px;color:{C['faint']}}}
+.mono{{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:{C['faint']}}}
 .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:22px 0 30px}}
 .kpi{{background:{C['panel']};border:1px solid {C['line']};border-radius:14px;padding:18px 18px 16px}}
 .kn{{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1}}
@@ -358,16 +398,16 @@ h1{{font-size:34px;letter-spacing:-.02em;margin:0 0 6px;font-weight:600}}
 .ks{{font-size:12px;color:{C['muted']};margin-top:4px}}
 nav{{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid {C['line']};margin-bottom:22px}}
 .tab{{appearance:none;background:none;border:0;border-bottom:2px solid transparent;
- padding:11px 15px;font:500 14px Geist,sans-serif;color:{C['muted']};cursor:pointer}}
+ padding:11px 15px;font:500 14px system-ui,sans-serif;color:{C['muted']};cursor:pointer}}
 .tab:hover{{color:{C['txt']}}}
 .tab.active{{color:{C['accent']};border-bottom-color:{C['accent']}}}
 .pane{{display:none}} .pane.active{{display:block}}
 .toolbar{{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}}
 input.q{{flex:1;min-width:240px;padding:10px 14px;border:1px solid {C['line']};border-radius:10px;
- background:{C['panel']};font:14px Geist,sans-serif;color:{C['txt']}}}
+ background:{C['panel']};font:14px system-ui,sans-serif;color:{C['txt']}}}
 input.q:focus{{outline:none;border-color:{C['accent2']};box-shadow:0 0 0 3px {C['accent2']}1f}}
 .fbtn{{appearance:none;background:{C['panel']};border:1px solid {C['line']};border-radius:999px;
- padding:8px 14px;font:500 13px Geist,sans-serif;color:{C['muted']};cursor:pointer}}
+ padding:8px 14px;font:500 13px system-ui,sans-serif;color:{C['muted']};cursor:pointer}}
 .fbtn.active{{background:{C['accent']};border-color:{C['accent']};color:#fff}}
 table.t{{width:100%;border-collapse:separate;border-spacing:0;background:{C['panel']};
  border:1px solid {C['line']};border-radius:14px;overflow:hidden;font-size:13.5px}}
@@ -380,11 +420,11 @@ tbody tr:hover{{background:{C['accent2']}0a}}
 .muted{{color:{C['faint']}}}
 a{{color:{C['accent']}}}
 .chip{{display:inline-block;border:1px solid;border-radius:999px;padding:2px 9px;
- font:500 12px Geist,sans-serif;white-space:nowrap}}
+ font:500 12px system-ui,sans-serif;white-space:nowrap}}
 .bar{{display:inline-block;width:52px;height:6px;border-radius:3px;background:{C['line']};
  vertical-align:middle;margin-right:7px;overflow:hidden}}
 .bar i{{display:block;height:100%}}
-.bn{{font-family:Geist Mono,monospace;font-size:12px;color:{C['muted']}}}
+.bn{{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:{C['muted']}}}
 .dot{{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}}
 .dot.ok{{background:{C['good']}}} .dot.no{{background:{C['bad']}}}
 .card{{background:{C['panel']};border:1px solid {C['line']};border-radius:14px;padding:20px 22px;margin-bottom:16px}}
@@ -409,13 +449,13 @@ footer{{margin-top:44px;padding-top:18px;border-top:1px solid {C['line']};
 <header>
   <h1>GEO-Strategie · {esc(BRAND)}</h1>
   <div class="sub">Anfrage-Universum, Inhaltsportfolio, Nachweise, Autorität durch Dritte und Sichtbarkeit in generierten Antworten.</div>
-  <div class="mono">Erstellt am {date.today().strftime('%d.%m.%Y')}{' · ' + esc(ROOT)}</div>
+  <div class="mono">Erstellt am {date.today().strftime('%d.%m.%Y')}</div>
 </header>
 <div class="kpis">{kpi_html}</div>
 <nav>{tabs_nav}</nav>
 <div class="toolbar"><input class="q" type="search" placeholder="In der angezeigten Tabelle suchen…"></div>
 {tabs_body}
-<footer>Leere Felder sind fehlende Erhebungen, keine Nullwerte. Ohne reale Erhebung wird keine Sichtbarkeitszahl angezeigt (mindestens 30 je Anfrage und Suchmaschine).</footer>
+<footer>Leere Felder sind fehlende Erhebungen, keine Nullwerte. Ohne reale Erhebung wird keine Sichtbarkeitszahl angezeigt.</footer>
 </div>
 <script>
 const panes=[...document.querySelectorAll('.pane')];

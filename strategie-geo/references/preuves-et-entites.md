@@ -129,4 +129,4 @@ Drei Bedingungen, damit ein Asset zitiert wird:
 
 Ein Asset ohne veröffentlichte Methode ist keine Studie, sondern eine Behauptung mit Diagramm.
 
-Bei Kundendaten vor jeder Veröffentlichung Genehmigung und Anonymisierung prüfen.
+Bei Kundendaten gilt der Abschnitt „Datenschutz vor der Auswertung“ in `SKILL.md`: anonymisieren vor dem Einlesen, Genehmigung prüfen vor der Veröffentlichung.

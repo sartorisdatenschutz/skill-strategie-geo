@@ -1,8 +1,8 @@
 # Umfang und Herkunft — neue Aufträge
 
-Die folgenden Startmuster dienen der Exploration. Eine generierte Formulierung bleibt eine Hypothese, auch wenn sie natürlich wirkt. Eine Wettbewerberseite belegt nicht, dass ein Käufer die Frage gestellt hat. Original, Auszug, Quelle, Datum, Umfang und Status festhalten. Hypothetische semantische Gruppen von tatsächlich geprüfter SERP-Überschneidung unterscheiden. Der gemeinsame Vertrag ersetzt den Score `brand_fit` durch die drei begründeten Kriterien, die Machbarkeit und die Mittel. Die folgenden Angaben zum Zitationsweg sind Hypothesen, die mit den erhobenen Antworten abzugleichen sind, keine gesicherten Mechanismen und keine garantierten Fristen.
+Die folgenden Startmuster dienen der Exploration. Eine generierte Formulierung bleibt eine Hypothese, auch wenn sie natürlich wirkt. Eine Wettbewerberseite belegt nicht, dass ein Käufer die Frage gestellt hat. Original, Auszug, Quelle, Datum, Umfang und Status festhalten. Hypothetische semantische Gruppen von tatsächlich geprüfter SERP-Überschneidung unterscheiden. Über die Auswahl entscheiden die drei begründeten Kriterien, die Machbarkeit und die Mittel (`chancenregister.md`), kein Score. Die folgenden Angaben zum Zitationsweg sind Hypothesen, die mit den erhobenen Antworten abzugleichen sind, keine gesicherten Mechanismen und keine garantierten Fristen.
 
-# Query Universe: die 9 Familien, die Startmuster, der Filter
+# Query Universe: die 10 Familien, die Startmuster, der Filter
 
 ## Grundsatz
 
@@ -15,7 +15,7 @@ Jede Anfrage wird zweimal geschrieben, wenn sich die beiden Formen unterscheiden
 
 Beispiel: `ki notiz tool deutschland` und „Welches KI-Notiztool wird in Deutschland gehostet?“. Die zweite Form kann im Keyword Planner null wert sein und in generierten Antworten viel.
 
-## Die 9 Familien und ihre Startmuster
+## Die 10 Familien und ihre Startmuster
 
 ### A. Generisch
 Nur die Kategorie, ohne Einschränkung.
@@ -142,7 +142,7 @@ Eine Anfrage, die aus keiner dieser sechs Quellen stammt, wird im Ergebnis als a
 
 ## Spalten der Datei `data/queries.csv`
 
-Historisches CSV-Format. Neue Aufträge verwenden `data/opportunites-business.json` (gemeinsame Methode); diese CSV bleibt ein Anhang ohne eigenständigen Auswahlwert:
+Bestand aller geprüften Anfragen. Die Datei speist Dashboard und Erhebungsbogen. Sie trifft keine Auswahl; diese steht in `chancen.md`. `priorite` erst nach der Freigabe der Chancen mit P0, P1 oder P2 füllen:
 
 ```
 query,intention,priorite,chemin_citation,type_page,cluster,justification

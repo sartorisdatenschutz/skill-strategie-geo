@@ -35,11 +35,13 @@ Alternativen
 [andere Wege, dasselbe Problem zu lösen, auch ohne das Tool]
 
 FAQ
-[5 bis 7 Fragen, erstellt mit seo-faq-query, ausgezeichnet als FAQPage]
+[nur echte Anschlussfragen aus dem Fragen-Panel, höchstens 7; entfällt, wenn keine offen sind]
 
 Quellen
 [datierte Liste]
 ```
+
+FAQ-Auszeichnung: Google zeigt seit dem 7. Mai 2026 keine FAQ-Rich-Results mehr an. `FAQPage` bleibt gültiges Schema.org-Markup, ist aber freiwillig und begründet keine Priorität. Wer es einsetzt, zeichnet nur aus, was auf der Seite sichtbar ist. Die Regel gilt für alle Vorlagen mit FAQ.
 
 Nicht zu vergessende Signale: Autor, Aktualisierungsdatum, interne Links zur Pillar-Seite des Clusters.
 
@@ -125,7 +127,7 @@ Feste Regeln des Moduls:
 - kein erfundener Vorteil für die Marke, keine übertriebene Schwäche beim anderen;
 - sachlicher Ton, niemals anklagend, niemals eine inszenierte Rivalität.
 
-Das Verfassen an `comparatif-neutre` übergeben, wenn der Skill verfügbar ist.
+Vergleiche mit benannten Wettbewerbern sind vergleichende Werbung. In Deutschland vor der Veröffentlichung anhand von § 6 UWG prüfen lassen.
 
 ---
 

@@ -1,10 +1,10 @@
-# Geschäftliche Messung und Panel — gemeinsamer Vertrag
+# Geschäftliche Messung und Panel — Definitionen
 
-Für neue Aufträge legen `wiki/methodes/opportunites-business.md` und der zugehörige Rechner die operativen Definitionen fest. Die folgenden Bewertungsschemata für Inhalte sind niemals Scores für geschäftliche Priorität. Ein Zitat zeigt an, dass eine URL in der Antwort vorkommt, nicht dass die Seite vollständig gelesen wurde, und auch keinen Verkauf.
+Die geschäftliche Auswahl richtet sich nach `chancenregister.md`. Die folgenden Bewertungsschemata für Inhalte sind niemals Scores für geschäftliche Priorität. Ein Zitat zeigt an, dass eine URL in der Antwort vorkommt, nicht dass die Seite vollständig gelesen wurde, und auch keinen Verkauf.
 
-Erwähnungs-/Zitat-/Empfehlungsquote: positive Antworten geteilt durch gültige, für dieses Kriterium bewertete Antworten, je Frage und Suchmaschine. Unbekanntes, Fehler und fehlende Durchläufe bleiben sichtbar. Share of Voice: Paare Marke–Antwort / Paare Akteur–Antwort für die beobachteten Akteure, bezogen auf Antworten, in denen alle bewertet wurden. Immer Zeitraum, Panel, Suchmaschine, Modus, Wiederholungen, Quelle und Nenner angeben; niemals „Marktanteil“. Maßgeblich sind die Formeln des gemeinsamen Ergebnisses, nicht eine Zählung aggregierter CSV-Zeilen.
+Erwähnungs-/Zitat-/Empfehlungsquote: positive Antworten geteilt durch gültige, für dieses Kriterium bewertete Antworten, je Frage und Suchmaschine. Unbekanntes, Fehler und fehlende Durchläufe bleiben sichtbar. Share of Voice: Paare Marke–Antwort / Paare Akteur–Antwort für die beobachteten Akteure, bezogen auf Antworten, in denen alle bewertet wurden. Immer Zeitraum, Panel, Suchmaschine, Modus, Wiederholungen, Quelle und Nenner angeben; niemals „Marktanteil“. Berechnet wird aus den einzelnen Durchläufen in `data/erhebungen.csv`, nicht aus einer Zählung aggregierter Zeilen.
 
-Google-Nachfrage, Kundenfragen und KI-Beobachtungen bleiben getrennt. Dreißig Erhebungen sind eine bestehende Erhebungsregel, kein statistischer Beleg für Repräsentativität. Bei diesem Protokoll die Einschränkung ausweisen. Kein Übergang Sichtbarkeit → Traffic → Umsatz ohne dokumentierte Daten. Kostenpflichtige Befehle behalten ihre Kostenfreigabe.
+Google-Nachfrage, Kundenfragen und KI-Beobachtungen bleiben getrennt. Wiederholte Durchläufe verringern nur die Zufallsstreuung der Antworten. Sie belegen nicht, dass das Panel für die Käufer repräsentativ ist. Diese Einschränkung immer ausweisen. Kein Übergang Sichtbarkeit → Traffic → Umsatz ohne dokumentierte Daten. Kostenpflichtige Abfragen erst nach Kostenfreigabe starten.
 
 # Bewertungsschemata und Messung
 
@@ -31,7 +31,7 @@ Deutung niedriger Werte:
 - Evidence unter 9: Die Seite behauptet. Vor der Veröffentlichung die Proof Gap Analysis durchlaufen.
 - Differentiation unter 5: Jede Suchmaschine hätte diese Seite schreiben können. Sie hat keine Daseinsberechtigung.
 
-Für eine feine Bewertung der Zitiersignale die Seite an `seo-geo-audit` übergeben.
+Zu jedem Kriterium die Punktzahl mit einem Satz und einer Textstelle der Seite begründen. Ohne Begründung zählt die Bewertung nicht.
 
 ## 2. Kannibalisierungsprüfung
 
@@ -45,9 +45,16 @@ Vier Überschneidungssignale abgleichen: identische Intention, identische Entit�
 | NEU POSITIONIEREN | die Seite hat einen eigenen Wert, zielt aber auf die falsche Anfrage |
 | LÖSCHEN | die Seite hat weder Anfrage noch Nachweis noch eingehenden Link |
 
-Eine Löschung erfolgt per 301-Weiterleitung auf die nächstliegende Seite. Niemals per 410.
+Umgang mit der alten URL:
 
-Detaillierte Analyse: `seo-cannibalisation`.
+| Fall | Antwort des Servers |
+|---|---|
+| Es gibt eine gleichwertige Ersatzseite | 301 auf genau diese Seite |
+| Es gibt keinen inhaltlich passenden Ersatz | 404 oder 410 |
+
+Nicht ersatzweise auf die Startseite oder eine nur entfernt verwandte Seite weiterleiten: Google behandelt das als Soft 404. Vor dem Löschen prüfen, ob die Seite noch Zugriffe, Conversions oder externe Links hat. Interne Links und Sitemap danach bereinigen.
+
+Daten für die Prüfung: in der Search Console je Anfrage die Seiten anzeigen lassen. Erscheinen für dieselbe Anfrage mehrere URLs im Wechsel, deren Suchergebnisse und Intention vergleichen, bevor entschieden wird.
 
 ## 3. AI Visibility, die sieben Messgrößen
 
@@ -65,15 +72,52 @@ Niemals als einzelner Gesamtscore dargestellt. Jede beantwortet eine andere Frag
 
 ## 4. Die Erhebung je Anfrage
 
-Das ist die Form, die der Kunde liest. Ein Block je Anfrage, je Suchmaschine, je Datum.
+### Zwei Stufen
+
+Die volle Zahl an Durchläufen für jede Frage ist weder bezahlbar noch nötig. Deshalb:
+
+| Stufe | Umfang | Durchläufe | Zulässige Aussage |
+|---|---|---|---|
+| 1. Panel | bis zu 50 Fragen | 5 je Frage und Suchmaschine | Quote über das gesamte Panel je Suchmaschine; genannte Namen und Quellen; Hinweise auf Lücken |
+| 2. Kernfragen | höchstens 10 Fragen mit geschäftlicher Priorität | 30 je Frage und Suchmaschine | Quote je einzelner Frage |
+
+Bei drei Suchmaschinen sind das höchstens 50 × 3 × 5 = 750 und 10 × 3 × 30 = 900 Abfragen. Stufe 2 nur durchführen, wenn eine Entscheidung von der Quote einer einzelnen Frage abhängt. Reicht das Budget nicht, zuerst Fragen streichen, nicht Durchläufe.
+
+### Unsicherheit
+
+Jede Quote mit Zähler, Nenner und 95-%-Intervall angeben. Anhaltswerte bei einer beobachteten Quote von 50 %:
+
+| Gültige Antworten | Intervall |
+|---|---|
+| 5 | 12–77 % (bei 2 von 5) |
+| 10 | 24–76 % |
+| 30 | 33–67 % |
+| 100 | 40–60 % |
+| 250 | 44–56 % |
+
+Bei 30 Durchläufen je Zeitpunkt ist ein Unterschied unter rund 25 Prozentpunkten nicht vom Zufall zu unterscheiden. Solche Veränderungen nicht als Erfolg oder Rückgang darstellen. Das Intervall setzt voneinander unabhängige Durchläufe voraus: jede Abfrage in einer neuen Sitzung, ohne Gedächtnis und ohne Personalisierung.
+
+### Durchführung
+
+1. `python3 scripts/erhebung.py plan <projektordner> --stufe 1` legt `data/erhebungen.csv` aus `data/queries.csv` an und nennt die Zahl der Abfragen. Für Stufe 2 `--stufe 2` verwenden; ausgewählt werden die P0-Anfragen, höchstens zehn.
+2. Aufwand und Kosten freigeben lassen.
+3. Je Durchlauf eine Zeile ausfüllen: `valide`, `mentionnee`, `recommandee`, `citee` mit ja oder nein, dazu Position, Quellen und genannte Namen. Nicht Bewertbares leer lassen, fehlgeschlagene Abfragen mit `valide` = nein kennzeichnen. In Stufe 2 fehlgeschlagene Abfragen in einer zusätzlichen Zeile wiederholen, bis 30 gültige Antworten vorliegen.
+4. `python3 scripts/erhebung.py auswerten <projektordner>` schreibt `data/visibility.csv` für das Dashboard.
+
+Das Skript fragt selbst keine KI-Dienste ab. Die Antworten werden von Hand oder über eine offizielle API erhoben. API-Antworten können von denen der App abweichen: den Weg in der Spalte `mode` festhalten und beide nie mischen. Vor automatisierten Abfragen die Nutzungsbedingungen des Anbieters prüfen.
+
+### Darstellung für den Kunden
+
+Ein Block je Anfrage, je Suchmaschine, je Datum.
 
 ```
 Anfrage: "bestes Tool für [Kategorie] in [Land]"
 Suchmaschine: 
 Datum: 
-Marke erwähnt: ja / nein
-Empfohlen: ja / nein
-Als Quelle zitiert: ja / nein
+Gültige Antworten: 
+Marke erwähnt: x von y (Intervall)
+Empfohlen: x von y (Intervall)
+Als Quelle zitiert: x von y (Intervall)
 Position in der Antwort: #
 Zitierte Quellen: 
 Stattdessen genannte Namen: 
@@ -81,7 +125,7 @@ Stattdessen genannte Namen:
 
 Zwei Messregeln:
 
-- **Mindestens 30 Erhebungen je Anfrage und je Suchmaschine.** Die Streuung zwischen den generierten Antworten ist hoch. Unter 30 ausdrücklich vermerken: Das ist keine belastbare Stichprobe.
+- **Keine Quote für eine einzelne Frage unter 30 gültigen Antworten je Suchmaschine.** Darunter nur die Quote über das Panel angeben und die Einzelantworten als Beobachtung beschreiben.
 - **Keine Sichtbarkeitszahl ohne reale Erhebung.** Ohne Erhebung beschreibt das Ergebnis das Protokoll und lässt die Felder leer. Es schätzt nicht.
 
 Jede Erhebung verursacht kostenpflichtige Aufrufe: die Berechnung nennen (Anfragen × Suchmaschinen × Durchläufe) und vor dem Start die Freigabe abwarten.
@@ -106,9 +150,9 @@ Die Liste der Domains, die anstelle der Marke zitiert werden, wird unmittelbar z
 
 | Zeitpunkt | Was getan wird |
 |---|---|
-| Vor der Produktion | Baseline für die P1-Anfragen und eine Stichprobe der P2-Anfragen |
-| Tag 30 | erste Kontrollerhebung, nur zu dem, was veröffentlicht wurde |
-| Tag 90 | vollständige Erhebung, Vergleich mit der Baseline, Abwägung |
-| Danach | vierteljährlich, zusätzlich eine Einzelerhebung nach jeder größeren Veröffentlichung |
+| Vor der Produktion | Baseline: Stufe 1 für das Panel, bei Bedarf Stufe 2 für Kernfragen |
+| Tag 30 | keine Quoten; prüfen, ob veröffentlichte Seiten indexiert sind und als Quelle auftauchen |
+| Tag 90 | dieselben Stufen, Fragen und Suchmaschinen wie bei der Baseline, Vergleich mit Intervallen, Abwägung |
+| Danach | halbjährlich Stufe 1; Stufe 2 nur vor einer Entscheidung, die davon abhängt |
 
 Ohne Baseline ist keine spätere Erhebung interpretierbar. Sie ist die erste Ausgabe, die zu tätigen ist, noch vor der ersten Seite.

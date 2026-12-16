@@ -41,17 +41,34 @@ Deine Aufgabe ist es, eine vollständige Strategie zu erstellen. Grundlage sind 
 
 Du musst konkrete Entscheidungen, eine Inhaltsarchitektur, ein Messsystem und eine 90-Tage-Roadmap liefern.
 
+## Dateien des Skills
+
+Die Pfade gelten relativ zum Ordner dieses Skills. Lies eine Referenz, sobald der zugehörige Schritt beginnt, nicht alle vorab.
+
+| Datei | Lesen oder ausführen bei |
+|---|---|
+| `references/chancenregister.md` | Vor Schritt 1 sowie zur Freigabe der Chancen vor Schritt 5: Felder, Kriterien und Ablauf des gemeinsamen Registers |
+| `references/query-universe.md` | Schritt 3: reale Anfragen finden, filtern und in `data/queries.csv` ablegen |
+| `references/mesure-et-scores.md` | Schritt 4 und 9: Erhebung, Quoten, Taktung; Schritt 5: Kannibalisierung; Schritt 7: Bewertung einer Seite |
+| `references/portfolios.md` | Schritt 5: Reihenfolge und Umfang neuer Seiten je Geschäftsmodell |
+| `references/preuves-et-entites.md` | Schritt 6: Nachweise und Entitäten; Schritt 8: Autorität durch Dritte und Daten-Assets |
+| `references/templates-pages.md` | Schritt 7: Seitenvorlagen |
+| `scripts/erhebung.py` | Schritt 4: Erhebungsbogen mit Aufwandsberechnung anlegen, danach auswerten |
+| `scripts/build_dashboard.py` | Schritt 4 und 9: Dashboard aus den Dateien in `data/` erzeugen |
+
+Dashboard erzeugen: `python3 scripts/build_dashboard.py <projektordner> "Name der Marke"`. Die erwarteten Dateien und Spalten stehen am Anfang des Skripts. Nur Dateien anlegen, für die reale Daten vorliegen. Warnungen des Skripts beheben, bevor das Dashboard weitergegeben wird.
+
 ## Geschäftschancen
 
 Beobachtete Nachfrage → erreichbare Chance → geschätzter Wert → erforderliche Mittel → Messung der Ergebnisse. Zuerst Angebot und Umfang; gemessene Suchanfragen, beobachtete Bedürfnisse und Hypothesen unterscheiden. Geschäftliche Wettbewerber, SERP-Wettbewerber und KI-Quellen behalten getrennte Rollen. Eine Angebotsseite belegt keine Nachfrage. Eine Gruppierung ohne SERP-Vergleich bleibt eine Hypothese zur Intention. Die Exploration ist kein vollständiges Marktbild.
 
-Priorisieren nach Passung zum Angebot, Geschäftsintention und nachgewiesener Chance, danach nach Machbarkeit, Kosten, Abhängigkeiten und begründetem Zeitbedarf. Ausschlüsse festhalten. Kein numerischer Prioritätsscore, kein `brand_fit`, kein Produkt aus Bewertungen und kein CPC bestimmt die Reihenfolge. Der CPC ist niemals eine Umsatzschätzung. Bestehende technische Scores bleiben technische Diagnosen, getrennt von der geschäftlichen Auswahl.
+Priorisieren nach Passung zum Angebot, Geschäftsintention und nachgewiesener Chance, danach nach Machbarkeit, Kosten, Abhängigkeiten und begründetem Zeitbedarf. Ausschlüsse festhalten. Kein numerischer Prioritätsscore, kein Produkt aus Bewertungen und kein CPC bestimmt die Reihenfolge. Der CPC ist niemals eine Umsatzschätzung. Bestehende technische Scores bleiben technische Diagnosen, getrennt von der geschäftlichen Auswahl.
 
 Unbekanntes leer lassen. Keine Quoten, Kosten oder Fristen generieren. Niemals Google, Kundenfragen und KI addieren, ebenso wenig alternative Szenarien. Vorsichtig, mittel und günstig werden nur ausgefüllt, wenn ihre Annahmen dokumentiert sind; andernfalls „mit den verfügbaren Daten nicht schätzbar“ ausgeben. Aktuellen Stand, Zusätzliches, Potenzial und Kapazität zeigen. Ein KI-Zitat ist kein Verkauf.
 
 ### Einordnung, Auswahl und Darstellung der GEO-Ergebnisse
 
-Nach den Schritten 1 und 2 den untersuchten Umfang festlegen und die Kandidaten qualifizieren. Die Exploration der Gesamtstrategie untersucht die geschäftlichen Kandidaten; die Auswahl der 5 bis 10 Prioritäten folgt nach Freigabe der vollständigen Strategie. Nach den Beobachtungen aus Schritt 4 das gemeinsame Register vorlegen und die Zustimmung zu den Chancen einholen, bevor URL-Architektur, Produktion und Roadmap beginnen. Eine Maßnahme am Angebot, an der Conversion oder an der vertrieblichen Nachverfolgung kann Voraussetzung für die Produktion sein; Nachweis und Messung des Tests dokumentieren.
+Nach den Schritten 1 und 2 den untersuchten Umfang festlegen und die Kandidaten qualifizieren. Die Exploration der Gesamtstrategie untersucht die geschäftlichen Kandidaten; die Auswahl der 5 bis 10 Prioritäten folgt nach Freigabe der vollständigen Strategie. Nach den Beobachtungen aus Schritt 4 das gemeinsame Register (`chancen.md`, Aufbau in `references/chancenregister.md`) vorlegen und die Zustimmung zu den Chancen einholen, bevor URL-Architektur, Produktion und Roadmap beginnen. Eine Maßnahme am Angebot, an der Conversion oder an der vertrieblichen Nachverfolgung kann Voraussetzung für die Produktion sein; Nachweis und Messung des Tests dokumentieren.
 
 Die maßgebliche Fassung folgt den zehn Schritten und den dreizehn Teilen weiter unten. Menschliche Freigaben bleiben verpflichtend.
 
@@ -125,6 +142,18 @@ Die Informationen in fünf Kategorien einteilen:
 ### Ergebnis
 
 Eine Bibliothek des eigenen Materials, den Angeboten zugeordnet.
+
+### Datenschutz vor der Auswertung
+
+CRM-Einträge, Support-Tickets, Gesprächstranskripte und Bewertungen enthalten in der Regel personenbezogene Daten. Bevor solches Material eingelesen wird:
+
+- Beim Nutzer klären, ob Rechtsgrundlage, Zweckvereinbarkeit und Auftragsverarbeitung mit dem KI-Anbieter geprüft sind. Ohne Bestätigung nur mit anonymisiertem oder öffentlichem Material arbeiten.
+- Nur die benötigten Felder anfordern: Frage, Einwand, Problem, Angebot, Zeitraum. Keine Namen, Kontaktdaten oder Vertragsnummern.
+- Anonymisieren, bevor das Material eingelesen wird, nicht erst vor der Veröffentlichung. Bei kleinen Kundenkreisen auch Branche, Ort und Datum vergröbern.
+- Berufliche Verschwiegenheitspflichten beachten, etwa bei Datenschutzbeauftragten, Kanzleien und Heilberufen. Solches Material nicht ohne ausdrückliche Freigabe verwenden.
+- Kunden nur mit dokumentierter Einwilligung namentlich nennen.
+
+Enthält geliefertes Material dennoch personenbezogene Daten, darauf hinweisen und sie nicht in Projektdateien übernehmen.
 
 **Grundsatz:** Reale Daten müssen die Inhalte speisen, bevor die KI neue Ideen generiert.
 
@@ -216,6 +245,8 @@ Eine Sichtbarkeitsgruppe ist ein Beobachtungsbereich, nicht zwingend eine Seite.
 
 ### Die KI-Antworten beobachten
 
+Die Erhebung läuft in zwei Stufen: zuerst das gesamte Panel mit wenigen Durchläufen, danach nur die Kernfragen mit 30 Durchläufen (`references/mesure-et-scores.md`, Abschnitt 4). Aufwand berechnen und freigeben lassen, bevor eine Erhebung beginnt.
+
 Verwende das Fragen-Panel zur Beobachtung von:
 
 - ChatGPT.
@@ -254,7 +285,7 @@ Auslöser: sobald zum Fragen-Panel (Schritt 3) die KI-Antworten erhoben sind und
 
 Jede Frage je Suchmaschine einstufen als Lücke A (fehlend), B (unzureichend), C (veraltet), D (widersprüchlich), E (nicht bestätigt), F (schlecht mit der Intention verknüpft), dokumentiert, nicht beobachtbar oder unzureichende Datenlage, jeweils mit den Zahlen, die die Einstufung begründen. Anschließend mit dem Material des Kunden abgleichen: NACHWEIS VERFÜGBAR / HYPOTHESE / NACHWEIS ZU BESCHAFFEN.
 
-Leseregeln: Ein fehlendes Zitat bedeutet nicht, dass Quellen fehlen; eine erkannte Lücke ist ein zu bestätigender Hinweis, solange ihre Einstufung nicht durch das Benchmark validiert ist; eine Lücke ohne verfügbaren Nachweis ist „im jetzigen Zustand nicht verwertbar“ und ergibt keine zu veröffentlichende Aussage; eine dokumentierte Frage erhält keine Seite; eine Hauptintention je URL, niemals eine Seite je Lücke.
+Leseregeln: Ein fehlendes Zitat bedeutet nicht, dass Quellen fehlen; eine erkannte Lücke ist ein zu bestätigender Hinweis, solange sie nur auf einzelnen Durchläufen beruht und nicht über alle Durchläufe der Frage auftritt; eine Lücke ohne verfügbaren Nachweis ist „im jetzigen Zustand nicht verwertbar“ und ergibt keine zu veröffentlichende Aussage; eine dokumentierte Frage erhält keine Seite; eine Hauptintention je URL, niemals eine Seite je Lücke.
 
 ### Ergebnis
 
@@ -266,7 +297,7 @@ Ein Dashboard zur KI-Sichtbarkeit und eine erste Liste von Chancen.
 
 ## Freigabe der Chancen vor der Architektur
 
-Den gemeinsamen Vertrag ausführen, Nachweise, Ausschlüsse, wirtschaftliche Bedingungen und Mittel vorlegen; die ausdrückliche Zustimmung zu dieser Fassung abwarten. Die folgenden Schritte verwenden die freigegebenen Kennungen weiter.
+Das Chancenregister nach `references/chancenregister.md` vervollständigen und Nachweise, Ausschlüsse, wirtschaftliche Bedingungen und Mittel vorlegen. Die ausdrückliche Zustimmung zu dieser Fassung abwarten. Die folgenden Schritte verwenden die freigegebenen Kennungen weiter.
 
 ## SCHRITT 5 — SEO-×-GEO-ARCHITEKTUR
 
@@ -767,7 +798,7 @@ Im Projekt ablegen:
 - `sichtbarkeit.md` — GEO-Beobachtungen.
 - `urls.md` — Architektur und Entscheidungen.
 - `nachweise.md` — Fallstudien und eigene Ressourcen.
-- `chancen.md` — Vorgeschlagene Maßnahmen.
+- `chancen.md` — Chancenregister mit Entscheidungen und vorgeschlagenen Maßnahmen.
 - `distribution.md` — Verbreitungsplan.
 - `conversion.md` — Kaufwege.
 - `roadmap.md` — 90-Tage-Plan.
@@ -844,7 +875,7 @@ Einstufung in P0, P1 und P2 mit den betroffenen URLs.
 2. Keywords nicht allein nach ihrem Volumen auswählen.
 3. Die Gesamtstrategie abschließen und daraus 5 bis 10 freigegebene, vorrangige geschäftliche Keywords ableiten.
 4. Jedes Keyword in eigenständige Mikro-Intentionen zerlegen.
-5. 10 bis 15 natürliche Fragen je Gruppe erstellen.
+5. 10 bis 15 natürliche Fragen je geschäftlichem Keyword erstellen.
 6. Niemals automatisch eine Seite je Frage anlegen.
 7. Jeder URL eine Hauptintention zuweisen.
 8. Den Ausbau bestehender Seiten bevorzugen.
@@ -860,6 +891,7 @@ Einstufung in P0, P1 und P2 mit den betroffenen URLs.
 18. Die Strategie an die erzielten Leistungen anpassen.
 19. Nach dem Panel und den KI-Antworten den Gap Analyzer ausführen, bevor Inhalte vorgeschlagen werden: Eine Chance erfordert eine beobachtete Lücke, eine reale Käuferintention und einen überprüfbaren Nachweis des Kunden.
 20. Aus einem fehlenden Zitat niemals ableiten, dass die Suchmaschine keine Quelle verwendet hat, und aus einem wenig dokumentierten Thema niemals, dass es eine Geschäftschance ist.
+21. Personenbezogene Daten vor dem Einlesen anonymisieren; ohne geklärte Grundlage nicht verarbeiten.
 
 ---
 
