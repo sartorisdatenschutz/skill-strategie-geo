@@ -1,30 +1,30 @@
-# Skill Claude Code : stratégie GEO
+# Claude-Code-Skill: GEO-Strategie
 
-Construit une stratégie d'acquisition SEO × GEO pour être cité et recommandé dans Google, ChatGPT, Gemini et Perplexity.
+Erstellt eine Akquisitionsstrategie für SEO × GEO, um in Google, ChatGPT, Gemini und Perplexity zitiert und empfohlen zu werden.
 
-Le skill part des offres de l'entreprise et des questions de ses acheteurs, pas du volume de recherche. Il produit une stratégie en 10 étapes, une roadmap de 90 jours et 10 actions prioritaires.
+Der Skill geht von den Angeboten des Unternehmens und den Fragen seiner Käufer aus, nicht vom Suchvolumen. Er liefert eine Strategie in 10 Schritten, eine 90-Tage-Roadmap und 10 priorisierte Maßnahmen.
 
-Créé par Timothée Boussardon, consultant SEO et GEO : [organikk.co](https://organikk.co)
+Erstellt von Timothée Boussardon, Berater für SEO und GEO: [organikk.co](https://organikk.co). Deutsche Übersetzung des [französischen Originals](https://github.com/timboussardon-sketch/skill-strategie-geo).
 
 ## Installation
 
 ```bash
-git clone https://github.com/timboussardon-sketch/skill-strategie-geo.git
+git clone https://github.com/sartorisdatenschutz/skill-strategie-geo.git
 cp -R skill-strategie-geo/strategie-geo ~/.claude/skills/
 ```
 
-Puis, dans Claude Code : « stratégie GEO pour [site] ».
+Danach in Claude Code: „GEO-Strategie für [Website]“.
 
-## Contenu
+## Inhalt
 
-| Fichier | Rôle |
+| Datei | Funktion |
 |---|---|
-| `strategie-geo/SKILL.md` | Les 10 étapes, le format du livrable en 13 parties, les règles |
-| `strategie-geo/references/` | Univers de requêtes, preuves et entités, mesure, modèles de pages, portefeuilles |
-| `strategie-geo/scripts/build_dashboard.py` | Tableau de bord HTML hors ligne à partir des CSV du dossier `data/` |
+| `strategie-geo/SKILL.md` | Die 10 Schritte, das Format des Ergebnisses in 13 Teilen, die Regeln |
+| `strategie-geo/references/` | Anfrage-Universum, Nachweise und Entitäten, Messung, Seitenvorlagen, Portfolios |
+| `strategie-geo/scripts/build_dashboard.py` | Offline-Dashboard in HTML auf Basis der CSV-Dateien im Ordner `data/` |
 
-Tableau de bord :
+Dashboard:
 
 ```bash
-python3 strategie-geo/scripts/build_dashboard.py <dossier-projet> "Nom de la marque"
+python3 strategie-geo/scripts/build_dashboard.py <projektordner> "Name der Marke"
 ```

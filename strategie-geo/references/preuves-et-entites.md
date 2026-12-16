@@ -1,132 +1,132 @@
-# Preuves, entités, autorité tierce, actifs de données
+# Nachweise, Entitäten, Autorität durch Dritte, Daten-Assets
 
 ## 1. Proof Map
 
-Une ligne par affirmation importante. Une affirmation est importante si elle intervient dans une décision d'achat ou si elle est reprise dans plusieurs pages.
+Eine Zeile je wichtiger Aussage. Eine Aussage ist wichtig, wenn sie in eine Kaufentscheidung einfließt oder auf mehreren Seiten wiederkehrt.
 
-| Affirmation | Source | Type | Confiance |
+| Aussage | Quelle | Typ | Vertrauen |
 |---|---|---|---|
-| Intégration avec [outil] | documentation produit | première main | haute |
-| [X] % de précision de transcription | étude interne | première main | moyenne |
-| Utilisé par [client] | étude de cas signée | première main | haute |
-| Meilleur que [outil] sur [critère] | test indépendant | tierce partie | haute |
+| Integration mit [Tool] | Produktdokumentation | Erstquelle | hoch |
+| [X] % Transkriptionsgenauigkeit | interne Studie | Erstquelle | mittel |
+| Im Einsatz bei [Kunde] | freigegebene Fallstudie | Erstquelle | hoch |
+| Besser als [Tool] bei [Kriterium] | unabhängiger Test | Drittquelle | hoch |
 
-**Première main** : documentation, données internes, études propriétaires, études de cas, statistiques maison.
+**Erstquelle**: Dokumentation, interne Daten, eigene Studien, Fallstudien, eigene Statistiken.
 
-**Tierce partie** : presse, G2, Capterra, Reddit, blogs, analystes, tests indépendants.
+**Drittquelle**: Presse, G2, Capterra, Reddit, Blogs, Analysten, unabhängige Tests.
 
-Trois niveaux de confiance :
+Drei Vertrauensstufen:
 
-- **Haute** : la source est publique, datée, vérifiable par un lecteur.
-- **Moyenne** : la source existe mais elle est interne, non publiée, ou non reproductible.
-- **Basse** : la source est déclarative, ancienne, ou impossible à retrouver.
+- **Hoch**: Die Quelle ist öffentlich, datiert und für Leser überprüfbar.
+- **Mittel**: Die Quelle existiert, ist aber intern, unveröffentlicht oder nicht reproduzierbar.
+- **Niedrig**: Die Quelle beruht auf Eigenangaben, ist alt oder nicht mehr auffindbar.
 
-Une affirmation à confiance basse ne se publie pas telle quelle.
+Eine Aussage mit niedrigem Vertrauen wird nicht unverändert veröffentlicht.
 
 ## 2. Proof Gap Analysis
 
 ```
-Affirmation :
-Preuve actuelle :
-Risque :
-Recommandation :
+Aussage:
+Aktueller Nachweis:
+Risiko:
+Empfehlung:
 ```
 
-Deux exemples de lecture :
+Zwei Lesebeispiele:
 
 ```
-Affirmation : « le produit est le plus précis du marché »
-Preuve actuelle : aucune source indépendante
-Risque : élevé
-Recommandation : retirer l'affirmation, ou produire un benchmark reproductible avec méthode publiée
+Aussage: „Das Produkt ist das genaueste am Markt“
+Aktueller Nachweis: keine unabhängige Quelle
+Risiko: hoch
+Empfehlung: Aussage entfernen oder ein reproduzierbares Benchmark mit veröffentlichter Methode erstellen
 ```
 
 ```
-Affirmation : « conforme au RGPD »
-Preuve actuelle : une page légale
-Risque : moyen
-Recommandation : publier l'hébergement, le DPA, les mesures de sécurité, les durées de conservation et la liste des sous-traitants
+Aussage: „DSGVO-konform“
+Aktueller Nachweis: eine Seite mit Rechtstexten
+Risiko: mittel
+Empfehlung: Hosting, AVV, Sicherheitsmaßnahmen, Speicherfristen und Liste der Unterauftragsverarbeiter veröffentlichen
 ```
 
-Le niveau de risque commande l'action :
+Die Risikostufe bestimmt die Maßnahme:
 
-- **élevé** : l'affirmation sort de la page tant que la preuve n'existe pas ;
-- **moyen** : l'affirmation reste mais elle est complétée par les éléments vérifiables qui la soutiennent ;
-- **faible** : l'affirmation reste, la preuve est planifiée.
+- **hoch**: Die Aussage wird von der Seite genommen, solange der Nachweis fehlt;
+- **mittel**: Die Aussage bleibt, wird aber um die überprüfbaren Angaben ergänzt, die sie stützen;
+- **gering**: Die Aussage bleibt, der Nachweis wird eingeplant.
 
-## 3. Graphe d'entités
+## 3. Entitätsgraph
 
 ```
-MARQUE
- ├── PRODUIT
- ├── CATÉGORIE
- ├── FONCTIONNALITÉS
- ├── CAS D'USAGE
- ├── SECTEURS
+MARKE
+ ├── PRODUKT
+ ├── KATEGORIE
+ ├── FUNKTIONEN
+ ├── ANWENDUNGSFÄLLE
+ ├── BRANCHEN
  ├── PERSONAS
- ├── INTÉGRATIONS
- ├── ACTEURS DU MARCHÉ
- ├── ALTERNATIVES
- ├── CLIENTS
- └── PREUVES
+ ├── INTEGRATIONEN
+ ├── MARKTAKTEURE
+ ├── ALTERNATIVEN
+ ├── KUNDEN
+ └── NACHWEISE
 ```
 
-Une page utile renforce plusieurs relations d'un coup. Exemple de chaîne : marque, catégorie, cas d'usage commercial, CRM, intégration nommée, transcription, compte rendu.
+Eine nützliche Seite stärkt mehrere Beziehungen auf einmal. Beispiel einer Kette: Marke, Kategorie, Anwendungsfall im Vertrieb, CRM, benannte Integration, Transkription, Protokoll.
 
-### Contrôle de cohérence externe, à faire avant toute production
+### Prüfung der externen Konsistenz, vor jeder Produktion
 
-1. Relever ce que disent déjà les sources tierces sur les faits d'entité : statut juridique, pays, hébergement, certifications, langues, tarifs.
-2. Comparer avec ce que dit le site.
-3. Lister les contradictions.
+1. Erheben, was Drittquellen bereits zu den Fakten der Entität sagen: Rechtsform, Land, Hosting, Zertifizierungen, Sprachen, Preise.
+2. Mit den Angaben der Website vergleichen.
+3. Die Widersprüche auflisten.
 
-Une contradiction sur un fait qui décide l'achat est le premier chantier, avant toute nouvelle page. Tant qu'elle tient, une réponse générée qui recoupe les sources n'a pas de fait stable à restituer, et elle écarte l'entité ou reste évasive.
+Ein Widerspruch bei einem kaufentscheidenden Fakt ist die erste Baustelle, noch vor jeder neuen Seite. Solange er besteht, hat eine generierte Antwort, die Quellen abgleicht, keinen stabilen Fakt zur Wiedergabe; sie lässt die Entität weg oder bleibt ausweichend.
 
-Ordre de correction : le site d'abord, puis les fiches détenues par la marque, puis les pages tierces par demande de correction factuelle avec pièce à l'appui.
+Reihenfolge der Korrektur: zuerst die Website, dann die von der Marke verwalteten Einträge, dann Seiten Dritter über eine sachliche Korrekturanfrage mit Beleg.
 
-Formulation : un fait, une seule formulation, répétée à l'identique partout. Deux faits voisins qui se disent ensemble ne se fusionnent jamais en un seul raccourci.
+Formulierung: ein Fakt, eine einzige Formulierung, überall identisch wiederholt. Zwei benachbarte Fakten, die zusammen genannt werden, werden niemals zu einer einzigen Verkürzung verschmolzen.
 
-## 4. Plan d'autorité tierce
-
-```
-CIBLE
-Pourquoi elle est pertinente :
-Sujet :
-Preuve à fournir :
-Angle de contenu :
-Prise de contact :
-```
-
-Familles de cibles à balayer : médias du secteur, comparateurs et annuaires, communautés, podcasts, newsletters, experts reconnus, associations professionnelles, partenaires technologiques, clients, analystes.
-
-Priorité de départ : les fiches déjà détenues par la marque et qui portent un fait faux ou incomplet. Les corriger coûte une demande et rapporte une source cohérente de plus.
-
-Interdits : faux avis, avis sollicités contre contrepartie non déclarée, achat de liens, contenu placé sans mention de son origine, citations fabriquées.
-
-## 5. Actifs de données
+## 4. Plan für Autorität durch Dritte
 
 ```
-ACTIF DE DONNÉES
-Nom :
-Question à laquelle il répond :
-Jeu de données :
-Méthodologie :
-Échantillon :
-Fréquence de mise à jour :
-Graphiques :
-Téléchargement :
-Commentaire d'expert :
-Angle presse :
-Citations potentielles :
+ZIEL
+Warum es relevant ist:
+Thema:
+Zu liefernder Nachweis:
+Inhaltlicher Ansatz:
+Kontaktaufnahme:
 ```
 
-Formes possibles : benchmark, étude annuelle, jeu de données, index, rapport, statistiques anonymisées, enquête, calculateur, observatoire.
+Durchzugehende Zielgruppen: Branchenmedien, Vergleichsportale und Verzeichnisse, Communitys, Podcasts, Newsletter, anerkannte Fachleute, Berufsverbände, Technologiepartner, Kunden, Analysten.
 
-Trois conditions pour qu'un actif se fasse citer :
+Anfangspriorität: Einträge, die die Marke bereits verwaltet und die einen falschen oder unvollständigen Fakt enthalten. Ihre Korrektur kostet eine Anfrage und bringt eine zusätzliche konsistente Quelle.
 
-- il répond à une question que personne d'autre ne chiffre ;
-- sa méthode est publiée et reproductible ;
-- son échantillon est décrit, avec ses limites.
+Verboten: gefälschte Bewertungen, gegen nicht offengelegte Gegenleistung eingeholte Bewertungen, Linkkauf, platzierte Inhalte ohne Angabe ihrer Herkunft, erfundene Zitate.
 
-Un actif sans méthode publiée n'est pas une étude, c'est une affirmation avec un graphique.
+## 5. Daten-Assets
 
-Sur une donnée client, vérifier l'autorisation et l'anonymisation avant toute publication.
+```
+DATEN-ASSET
+Name:
+Beantwortete Frage:
+Datensatz:
+Methodik:
+Stichprobe:
+Aktualisierungsintervall:
+Diagramme:
+Download:
+Expertenkommentar:
+Presseansatz:
+Mögliche Zitate:
+```
+
+Mögliche Formen: Benchmark, Jahresstudie, Datensatz, Index, Bericht, anonymisierte Statistiken, Umfrage, Rechner, Beobachtungsstelle.
+
+Drei Bedingungen, damit ein Asset zitiert wird:
+
+- es beantwortet eine Frage, die sonst niemand beziffert;
+- seine Methode ist veröffentlicht und reproduzierbar;
+- seine Stichprobe ist beschrieben, einschließlich ihrer Grenzen.
+
+Ein Asset ohne veröffentlichte Methode ist keine Studie, sondern eine Behauptung mit Diagramm.
+
+Bei Kundendaten vor jeder Veröffentlichung Genehmigung und Anonymisierung prüfen.

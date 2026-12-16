@@ -1,82 +1,82 @@
-# Portefeuilles de pages par modèle d'affaires
+# Seitenportfolios nach Geschäftsmodell
 
-Les nombres sont des points de départ. Le nombre réel de pages d'un module se déduit du nombre d'entrées dont on a **à la fois** la matière et la preuve. Trente intégrations documentées donnent trente pages. Huit intégrations donnent huit pages, pas vingt.
+Die Zahlen sind Ausgangswerte. Die tatsächliche Seitenzahl eines Moduls ergibt sich aus der Zahl der Einträge, für die **sowohl** Material als auch Nachweis vorliegen. Dreißig dokumentierte Integrationen ergeben dreißig Seiten. Acht Integrationen ergeben acht Seiten, nicht zwanzig.
 
-## Par défaut
+## Standard
 
-| Module | Pages |
+| Modul | Seiten |
 |---|---|
-| Questions / Réponses | 50 |
-| Cas d'usage | 20 |
-| Comparatifs | 10 |
-| Alternatives | 10 |
-| Intégrations | 20 |
+| Fragen / Antworten | 50 |
+| Anwendungsfälle | 20 |
+| Vergleiche | 10 |
+| Alternativen | 10 |
+| Integrationen | 20 |
 
-## SaaS B2B
+## B2B-SaaS
 
-| Module | Pages | Pourquoi |
+| Modul | Seiten | Warum |
 |---|---|---|
-| Questions / Réponses | 40 | le socle de citation |
-| Cas d'usage | 20 | un par persona et par secteur servi |
-| Comparatifs | 15 | la catégorie est nommée, les acheteurs comparent |
-| Alternatives | 15 | forte intention de bascule |
-| Intégrations | 30 | chaque connecteur est une entité autonome |
-| Sécurité et conformité | 10 | déclencheur d'achat en grand compte |
+| Fragen / Antworten | 40 | die Grundlage für Zitate |
+| Anwendungsfälle | 20 | einer je Persona und je bedienter Branche |
+| Vergleiche | 15 | die Kategorie hat einen Namen, die Käufer vergleichen |
+| Alternativen | 15 | hohe Wechselabsicht |
+| Integrationen | 30 | jeder Konnektor ist eine eigenständige Entität |
+| Sicherheit und Compliance | 10 | Kaufauslöser bei Großkunden |
 
-Ordre de production : intégrations et alternatives d'abord (chemin de citation court, intention haute), puis sécurité, puis cas d'usage, puis Q&R en remplissage.
+Produktionsreihenfolge: zuerst Integrationen und Alternativen (kurzer Zitationsweg, hohe Intention), dann Sicherheit, dann Anwendungsfälle, zuletzt Fragen und Antworten als Auffüllung.
 
-## Marketplace
+## Marktplatz
 
-| Module | Pages |
+| Modul | Seiten |
 |---|---|
-| Pages catégorie | 50 |
-| Cas d'usage | 100 |
-| Comparatifs | 30 |
-| Pages de localisation | 20 |
+| Kategorieseiten | 50 |
+| Anwendungsfälle | 100 |
+| Vergleiche | 30 |
+| Standortseiten | 20 |
 
-Le volume vient de la combinatoire. Le risque vient de la cannibalisation : passer la phase 11 avant de produire, pas après.
+Das Volumen entsteht aus der Kombinatorik. Das Risiko entsteht aus der Kannibalisierung: Phase 11 vor der Produktion durchlaufen, nicht danach.
 
-## Cabinet de conseil et services
+## Beratung und Dienstleistungen
 
-| Module | Pages |
+| Modul | Seiten |
 |---|---|
-| Pages problème | 30 |
-| Pages service | 30 |
-| Pages secteur | 20 |
-| Études de cas | 20 |
-| Pages éducatives | 50 |
+| Problemseiten | 30 |
+| Leistungsseiten | 30 |
+| Branchenseiten | 20 |
+| Fallstudien | 20 |
+| Erklärende Seiten | 50 |
 
-Ici la preuve est le goulot : sans études de cas nommées, les pages service ne sont que des promesses. Produire les études de cas en premier, les pages service ensuite.
+Hier ist der Nachweis der Engpass: Ohne namentliche Fallstudien sind die Leistungsseiten nur Versprechen. Zuerst die Fallstudien produzieren, danach die Leistungsseiten.
 
-## E-commerce
+## E-Commerce
 
-| Module | Pages |
+| Modul | Seiten |
 |---|---|
-| Pages catégorie | 30 |
-| Guides d'achat | 30 |
-| Comparatifs produits | 20 |
-| Pages problème | 20 |
-| Questions / Réponses | 40 |
+| Kategorieseiten | 30 |
+| Kaufratgeber | 30 |
+| Produktvergleiche | 20 |
+| Problemseiten | 20 |
+| Fragen / Antworten | 40 |
 
-Les réponses générées sur l'achat reprennent des guides et des tests, pas des fiches produit. Le guide d'achat est le module à plus fort rendement.
+Generierte Antworten zum Thema Kauf greifen auf Ratgeber und Tests zurück, nicht auf Produktseiten. Der Kaufratgeber ist das Modul mit dem höchsten Ertrag.
 
-## Média et éditeur
+## Medien und Verlage
 
-| Module | Pages |
+| Modul | Seiten |
 |---|---|
-| Pages concept | 50 |
-| Études originales | 5 à 10 |
-| Pages données | 20 |
+| Konzeptseiten | 50 |
+| Eigene Studien | 5 bis 10 |
+| Datenseiten | 20 |
 | Dossiers | 10 |
 
-Le seul modèle où l'actif de données passe en premier rang : c'est lui qui déclenche la citation tierce.
+Das einzige Modell, bei dem das Daten-Asset an erster Stelle steht: Es löst das Zitat durch Dritte aus.
 
-## Règle d'entrée au portefeuille
+## Aufnahmeregel für das Portfolio
 
-Une page n'entre que si elle coche les trois :
+Eine Seite wird nur aufgenommen, wenn sie alle drei Punkte erfüllt:
 
-1. une requête cible identifiée dans le Query Universe ;
-2. une information que la marque possède réellement ;
-3. une preuve disponible ou planifiable.
+1. eine im Query Universe ermittelte Zielanfrage;
+2. eine Information, über die die Marke tatsächlich verfügt;
+3. ein verfügbarer oder planbarer Nachweis.
 
-Si le troisième point manque, la page ne part pas en production : elle part en Proof Gap Analysis, et elle attend sa preuve.
+Fehlt der dritte Punkt, geht die Seite nicht in Produktion: Sie geht in die Proof Gap Analysis und wartet auf ihren Nachweis.

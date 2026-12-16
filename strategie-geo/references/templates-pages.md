@@ -1,207 +1,207 @@
-# Gabarits de pages par module
+# Seitenvorlagen je Modul
 
-Règle commune aux cinq modules : la réponse à la question du titre apparaît dans les 40 à 80 premiers mots. Pas d'introduction, pas de rappel du sujet, pas de mise en contexte.
+Gemeinsame Regel für alle fünf Module: Die Antwort auf die Frage im Titel steht in den ersten 40 bis 80 Wörtern. Keine Einleitung, keine Wiederholung des Themas, keine Hinführung.
 
-Deuxième règle commune : chaque section qui contient un fait porte sa source ou son marqueur (`[À VÉRIFIER]`, `[À PRODUIRE]`, `[NON VÉRIFIÉ]`).
+Zweite gemeinsame Regel: Jeder Abschnitt, der einen Fakt enthält, trägt seine Quelle oder seine Markierung (`[ZU PRÜFEN]`, `[ZU ERSTELLEN]`, `[NICHT VERIFIZIERT]`).
 
 ---
 
-## 1. Page Question / Réponse
+## 1. Seite Frage / Antwort
 
 ```
-H1 : [la question, écrite comme elle est posée]
+H1: [die Frage, so geschrieben, wie sie gestellt wird]
 
-Réponse directe
-[40 à 80 mots. La réponse complète. Elle doit tenir seule, hors de la page.]
+Direkte Antwort
+[40 bis 80 Wörter. Die vollständige Antwort. Sie muss für sich allein stehen, außerhalb der Seite.]
 
-Les faits
-- fait vérifiable, avec sa source
-- fait vérifiable, avec sa source
-- fait vérifiable, avec sa source
+Die Fakten
+- überprüfbarer Fakt mit Quelle
+- überprüfbarer Fakt mit Quelle
+- überprüfbarer Fakt mit Quelle
 
-Comment ça fonctionne
-[le mécanisme, pas le bénéfice]
+Wie es funktioniert
+[der Mechanismus, nicht der Vorteil]
 
-Ce que ça couvre
-[fonctionnalités ou périmètre concernés]
+Was es abdeckt
+[betroffene Funktionen oder Umfang]
 
-Exemples
-[cas réels, nommés quand c'est autorisé]
+Beispiele
+[reale Fälle, namentlich, wenn genehmigt]
 
-Limites
-[ce que ça ne fait pas, ou pas encore]
+Grenzen
+[was es nicht oder noch nicht kann]
 
-Alternatives
-[les autres façons de résoudre le même problème, y compris sans l'outil]
+Alternativen
+[andere Wege, dasselbe Problem zu lösen, auch ohne das Tool]
 
 FAQ
-[5 à 7 questions, produites avec seo-faq-query, balisées FAQPage]
+[5 bis 7 Fragen, erstellt mit seo-faq-query, ausgezeichnet als FAQPage]
 
-Sources
-[liste datée]
+Quellen
+[datierte Liste]
 ```
 
-Signaux à ne pas oublier : auteur, date de mise à jour, liens internes vers le pilier du cluster.
+Nicht zu vergessende Signale: Autor, Aktualisierungsdatum, interne Links zur Pillar-Seite des Clusters.
 
 ---
 
-## 2. Page cas d'usage
+## 2. Seite Anwendungsfall
 
 ```
-H1 : [Produit] pour [persona ou secteur]
+H1: [Produkt] für [Persona oder Branche]
 
-En bref
-[40 à 80 mots : à qui, pour quoi, quel résultat]
+Kurz gefasst
+[40 bis 80 Wörter: für wen, wofür, mit welchem Ergebnis]
 
-Pour qui
-[le persona précis, sa taille d'entreprise, son rôle dans la décision]
+Für wen
+[die genaue Persona, ihre Unternehmensgröße, ihre Rolle in der Entscheidung]
 
-Le problème
-[formulé avec les mots du persona, pas ceux du produit]
+Das Problem
+[formuliert mit den Worten der Persona, nicht mit denen des Produkts]
 
-Comment ça se passe
+Wie es abläuft
 1.
 2.
 3.
 4.
 
-Les fonctionnalités mobilisées
-[celles qui servent vraiment ce cas, pas la liste complète]
+Die eingesetzten Funktionen
+[diejenigen, die diesem Fall wirklich dienen, nicht die vollständige Liste]
 
-Le résultat attendu
-[mécanisme du gain, pas une promesse de chiffre non prouvée]
+Das erwartete Ergebnis
+[Mechanismus des Gewinns, kein unbelegtes Zahlenversprechen]
 
-Exemple
-[déroulé concret]
+Beispiel
+[konkreter Ablauf]
 
-Preuve client
-[étude de cas, verbatim, métrique, ou marqueur si absent]
+Kundennachweis
+[Fallstudie, Originalzitat, Kennzahl oder Markierung, falls nicht vorhanden]
 
-Limites
-[dans quels cas ce déroulé ne marche pas]
+Grenzen
+[in welchen Fällen dieser Ablauf nicht funktioniert]
 
 FAQ
 ```
 
-Sans la section preuve, la page est une promesse. Une promesse ne se fait pas citer.
+Ohne den Nachweisabschnitt ist die Seite ein Versprechen. Ein Versprechen wird nicht zitiert.
 
 ---
 
-## 3. Page comparatif
+## 3. Seite Vergleich
 
 ```
-H1 : [Produit A] vs [Produit B]
+H1: [Produkt A] vs [Produkt B]
 
-Réponse rapide
-[40 à 80 mots : dans quel cas chacun est le bon choix]
+Schnelle Antwort
+[40 bis 80 Wörter: in welchem Fall welches die richtige Wahl ist]
 
-[Produit A] est le meilleur choix quand
-[Produit B] est le meilleur choix quand
+[Produkt A] ist die beste Wahl, wenn
+[Produkt B] ist die beste Wahl, wenn
 
-Tableau de comparaison
-Critère | A | B
-Prix |
-Langues |
-Intégrations |
-Sécurité et conformité |
-Fonctions IA |
+Vergleichstabelle
+Kriterium | A | B
+Preis |
+Sprachen |
+Integrationen |
+Sicherheit und Compliance |
+KI-Funktionen |
 Support |
-[autres critères propres au secteur]
+[weitere branchenspezifische Kriterien]
 
-Forces et limites
-A : forces / limites
-B : forces / limites
+Stärken und Grenzen
+A: Stärken / Grenzen
+B: Stärken / Grenzen
 
-Qui devrait choisir A
-Qui devrait choisir B
+Wer A wählen sollte
+Wer B wählen sollte
 
-Verdict
+Fazit
 ```
 
-Règles dures du module :
+Feste Regeln des Moduls:
 
-- chaque ligne du tableau est vérifiée sur la page officielle de l'éditeur concerné, à une date écrite dans la page ;
-- si l'autre outil est meilleur sur un critère, c'est écrit noir sur blanc ;
-- aucun avantage inventé pour la marque, aucune faiblesse exagérée chez l'autre ;
-- ton posé, jamais accusateur, jamais de mise en scène de rivalité.
+- jede Tabellenzeile wird auf der offiziellen Seite des jeweiligen Anbieters geprüft, zu einem auf der Seite genannten Datum;
+- ist das andere Tool bei einem Kriterium besser, wird das klar und deutlich geschrieben;
+- kein erfundener Vorteil für die Marke, keine übertriebene Schwäche beim anderen;
+- sachlicher Ton, niemals anklagend, niemals eine inszenierte Rivalität.
 
-Déléguer la rédaction à `comparatif-neutre` quand le skill est disponible.
+Das Verfassen an `comparatif-neutre` übergeben, wenn der Skill verfügbar ist.
 
 ---
 
-## 4. Page alternative
+## 4. Seite Alternative
 
 ```
-H1 : Les alternatives à [outil du marché]
+H1: Die Alternativen zu [Tool am Markt]
 
-Réponse rapide
-[40 à 80 mots]
+Schnelle Antwort
+[40 bis 80 Wörter]
 
-Pourquoi chercher une alternative
-[les raisons réelles, tirées des verbatims, pas supposées]
+Warum eine Alternative suchen
+[die tatsächlichen Gründe, aus Originalzitaten entnommen, nicht vermutet]
 
-Ce que les utilisateurs cherchent en général
-[les critères de bascule, listés]
+Was Nutzer im Allgemeinen suchen
+[die Wechselkriterien, aufgelistet]
 
-Les alternatives
+Die Alternativen
 1. Alternative A
 2. Alternative B
-3. [La marque]
+3. [Die Marke]
 
-Tableau comparatif
+Vergleichstabelle
 
-La meilleure alternative selon le besoin
-[par critère : prix, conformité, langue, intégration]
+Die beste Alternative je nach Bedarf
+[nach Kriterium: Preis, Compliance, Sprache, Integration]
 
-Pourquoi choisir [la marque]
+Warum [die Marke] wählen
 
-Dans quels cas [la marque] n'est pas le bon choix
-[section obligatoire]
+In welchen Fällen [die Marke] nicht die richtige Wahl ist
+[Pflichtabschnitt]
 
 FAQ
 ```
 
-La dernière section est ce qui rend la page reprenable. Une page qui ne dit jamais non se lit comme une page de vente et se cite moins.
+Der letzte Abschnitt macht die Seite übernahmefähig. Eine Seite, die niemals Nein sagt, liest sich wie eine Verkaufsseite und wird seltener zitiert.
 
 ---
 
-## 5. Page intégration
+## 5. Seite Integration
 
 ```
-H1 : [Produit] + [Outil intégré]
+H1: [Produkt] + [integriertes Tool]
 
-Réponse courte
-[40 à 80 mots : ce que fait l'intégration]
+Kurze Antwort
+[40 bis 80 Wörter: was die Integration leistet]
 
-Ce que l'intégration permet d'automatiser
+Was sich mit der Integration automatisieren lässt
 - 
 - 
 - 
 
-Comment ça marche
+Wie es funktioniert
 1.
 2.
 3.
 4.
 
-Cas d'usage
-[deux ou trois situations concrètes]
+Anwendungsfälle
+[zwei oder drei konkrete Situationen]
 
-Circulation des données
-[quelle donnée part d'où, va où, dans quel sens, à quelle fréquence]
+Datenfluss
+[welche Daten woher kommen, wohin gehen, in welcher Richtung, wie oft]
 
-Sécurité
-[droits demandés, périmètre d'accès, lieu de traitement]
+Sicherheit
+[angeforderte Rechte, Zugriffsumfang, Verarbeitungsort]
 
-Limites
-[ce qui ne se synchronise pas, ce qui est à sens unique]
+Grenzen
+[was nicht synchronisiert wird, was nur in eine Richtung läuft]
 
 FAQ
-Est-ce que ça supporte [X] ?
-Est-ce que ça synchronise [Y] ?
-Est-ce que ça automatise [Z] ?
+Wird [X] unterstützt?
+Wird [Y] synchronisiert?
+Wird [Z] automatisiert?
 ```
 
-Chaque intégration est une entité informationnelle autonome, avec sa propre URL, sa propre FAQ et ses propres liens. Jamais une ligne dans une page « intégrations » générique.
+Jede Integration ist eine eigenständige Informationsentität mit eigener URL, eigener FAQ und eigenen Links. Niemals eine Zeile auf einer allgemeinen Seite „Integrationen“.
 
-Une intégration ne se publie que si elle existe. Une intégration prévue se marque `[À PRODUIRE]` dans la roadmap, elle ne devient pas une page.
+Eine Integration wird nur veröffentlicht, wenn sie existiert. Eine geplante Integration wird in der Roadmap mit `[ZU ERSTELLEN]` markiert, sie wird nicht zu einer Seite.

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Dashboard HTML autoportant de la stratégie GEO.
+"""Eigenständiges HTML-Dashboard der GEO-Strategie.
 
-Lit les CSV/JSON du dossier <projet>/data/ et produit <projet>/dashboard.html
-(un seul fichier, ouvrable hors ligne, sans réseau sauf la police Geist).
+Liest die CSV-/JSON-Dateien aus <projekt>/data/ und erzeugt <projekt>/dashboard.html
+(eine einzige Datei, offline zu öffnen, ohne Netzwerk außer für die Schrift Geist).
 
-Usage :
-    python3 build_dashboard.py <dossier-projet> "Nom de la marque"
+Aufruf:
+    python3 build_dashboard.py <projektordner> "Name der Marke"
 
-Fichiers lus (tous optionnels, un onglet absent est signalé, jamais inventé) :
+Gelesene Dateien (alle optional, ein fehlender Reiter wird gemeldet, nie erfunden).
+Die Spaltennamen sind technische Bezeichner und bleiben französisch; die Werte
+werden auf Deutsch, Französisch und Englisch erkannt (ja/oui/yes, hoch/haute/high …):
 
   data/entity.json     {"marque","produit","categorie","icp","marche","langues",
                         "differenciateurs":[{"claim","preuve","statut"}],
@@ -19,8 +21,8 @@ Fichiers lus (tous optionnels, un onglet absent est signalé, jamais inventé) :
   data/data_assets.csv nom,question,dataset,methodologie,frequence,angle_presse,statut
   data/visibility.csv  query,moteur,mentionnee,recommandee,citee,position,sources_citees,runs,date
 
-Aucune valeur n'est calculée à partir du vide : les compteurs ne comptent que
-des lignes réellement présentes. Un fichier manquant affiche « non relevé ».
+Kein Wert wird aus dem Nichts berechnet: Die Zähler zählen nur tatsächlich
+vorhandene Zeilen. Eine fehlende Datei wird als „nicht erhoben“ angezeigt.
 """
 import csv, html, json, os, sys
 from datetime import date
@@ -56,12 +58,19 @@ def read_json(name):
         return None
 
 
-NON_BLOQUANT = {'', 'aucun', 'aucune', 'non', 'rien', '-', 'n/a', 'nc', 'n/d', 'sans'}
+NON_BLOQUANT = {'', 'aucun', 'aucune', 'non', 'rien', '-', 'n/a', 'nc', 'n/d', 'sans',
+                'kein', 'keine', 'keiner', 'nein', 'nichts', 'ohne', 'k. a.', 'k.a.'}
 
 
 def bloquant(v):
-    """Un intrant manquant, pas une case remplie par politesse."""
+    """Eine fehlende Zulieferung, kein aus Höflichkeit ausgefülltes Feld."""
     return (v or '').strip().lower() not in NON_BLOQUANT
+
+
+def tierce(v):
+    """Drittquelle / tierce partie / third party."""
+    v = (v or '').lower()
+    return any(m in v for m in ('dritt', 'tier', 'third'))
 
 
 entity = read_json('entity.json')
@@ -81,7 +90,8 @@ C = dict(
 PRIO = {'P0': C['bad'], 'P1': C['accent'], 'P2': C['faint'],
         'P3': C['faint']}
 CONF = {'haute': C['good'], 'high': C['good'], 'moyenne': C['warn'],
-        'medium': C['warn'], 'faible': C['bad'], 'low': C['bad']}
+        'medium': C['warn'], 'faible': C['bad'], 'low': C['bad'],
+        'hoch': C['good'], 'mittel': C['warn'], 'niedrig': C['bad'], 'gering': C['bad']}
 
 
 def chip(txt, color):
@@ -90,24 +100,24 @@ def chip(txt, color):
 
 
 def missing(what, how):
-    return (f'<div class="empty"><strong>{esc(what)} : non relevé.</strong>'
+    return (f'<div class="empty"><strong>{esc(what)}: nicht erhoben.</strong>'
             f'<div>{esc(how)}</div></div>')
 
 
 def yesno(v):
     v = (v or '').strip().lower()
-    if v in ('oui', 'yes', 'true', '1'):
-        return f'<span class="dot ok"></span>oui'
-    if v in ('non', 'no', 'false', '0'):
-        return f'<span class="dot no"></span>non'
-    return '<span class="muted">n/d</span>'
+    if v in ('ja', 'oui', 'yes', 'true', '1'):
+        return f'<span class="dot ok"></span>ja'
+    if v in ('nein', 'non', 'no', 'false', '0'):
+        return f'<span class="dot no"></span>nein'
+    return '<span class="muted">k. A.</span>'
 
 
-# ---------- Synthèse ----------
+# ---------- Zusammenfassung ----------
 def count_by(rows, key):
     out = {}
     for r in rows or []:
-        k = (r.get(key) or '').strip() or 'n/d'
+        k = (r.get(key) or '').strip() or 'k. A.'
         out[k] = out.get(k, 0) + 1
     return out
 
@@ -115,44 +125,43 @@ def count_by(rows, key):
 kpis = []
 if queries is not None:
     byp = count_by(queries, 'priorite')
-    kpis.append(('Requêtes', len(queries),
+    kpis.append(('Anfragen', len(queries),
                  ' · '.join(f'{k} {v}' for k, v in sorted(byp.items()))))
 else:
-    kpis.append(('Requêtes', 'n/d', 'queries.csv absent'))
+    kpis.append(('Anfragen', 'k. A.', 'queries.csv fehlt'))
 
 if pages is not None:
     bloq = sum(1 for r in pages if bloquant(r.get('bloque_par')))
-    kpis.append(('Pages au portefeuille', len(pages),
-                 f'{bloq} bloquée(s) par un intrant client' if bloq else 'aucun intrant bloquant'))
+    kpis.append(('Seiten im Portfolio', len(pages),
+                 f'{bloq} durch fehlende Zulieferung des Kunden blockiert' if bloq else 'keine blockierende Zulieferung'))
 else:
-    kpis.append(('Pages au portefeuille', 'n/d', 'pages.csv absent'))
+    kpis.append(('Seiten im Portfolio', 'k. A.', 'pages.csv fehlt'))
 
 if proof is not None:
-    third = sum(1 for r in proof if 'tier' in (r.get('type') or '').lower()
-                or 'third' in (r.get('type') or '').lower())
+    third = sum(1 for r in proof if tierce(r.get('type')))
     weak = sum(1 for r in proof if (r.get('confiance') or '').strip().lower()
-               in ('faible', 'low'))
-    kpis.append(('Affirmations tracées', len(proof),
-                 f'{third} adossée(s) à une source tierce · {weak} en confiance faible'))
+               in ('niedrig', 'gering', 'faible', 'low'))
+    kpis.append(('Erfasste Aussagen', len(proof),
+                 f'{third} durch Drittquelle gestützt · {weak} mit niedrigem Vertrauen'))
 else:
-    kpis.append(('Affirmations tracées', 'n/d', 'proof.csv absent'))
+    kpis.append(('Erfasste Aussagen', 'k. A.', 'proof.csv fehlt'))
 
 if visib is not None and visib:
     tot = len(visib)
-    men = sum(1 for r in visib if (r.get('mentionnee') or '').lower().startswith(('o', 'y')))
-    cit = sum(1 for r in visib if (r.get('citee') or '').lower().startswith(('o', 'y')))
-    kpis.append(('Relevés de visibilité IA', tot,
-                 f'{men}/{tot} mentionnée · {cit}/{tot} citée en source'))
+    men = sum(1 for r in visib if (r.get('mentionnee') or '').lower().startswith(('j', 'o', 'y')))
+    cit = sum(1 for r in visib if (r.get('citee') or '').lower().startswith(('j', 'o', 'y')))
+    kpis.append(('Erhebungen zur KI-Sichtbarkeit', tot,
+                 f'{men}/{tot} erwähnt · {cit}/{tot} als Quelle zitiert'))
 else:
-    kpis.append(('Relevés de visibilité IA', 'n/d',
-                 'aucun relevé de visibilité IA'))
+    kpis.append(('Erhebungen zur KI-Sichtbarkeit', 'k. A.',
+                 'keine Erhebung zur KI-Sichtbarkeit'))
 
 
 kpi_html = ''.join(
     f'<div class="kpi"><div class="kn">{esc(v)}</div><div class="kl">{esc(l)}</div>'
     f'<div class="ks">{esc(s)}</div></div>' for l, v, s in kpis)
 
-# Entité
+# Entität
 if entity:
     def field(label, key):
         v = entity.get(key)
@@ -163,31 +172,31 @@ if entity:
         return (f'<div class="frow"><div class="fk">{esc(label)}</div>'
                 f'<div class="fv">{esc(v)}</div></div>')
     ent_rows = ''.join([
-        field('Marque', 'marque'), field('Produit', 'produit'),
-        field('Catégorie', 'categorie'), field('ICP', 'icp'),
-        field('Marché', 'marche'), field('Langues', 'langues'),
+        field('Marke', 'marque'), field('Produkt', 'produit'),
+        field('Kategorie', 'categorie'), field('ICP', 'icp'),
+        field('Markt', 'marche'), field('Sprachen', 'langues'),
     ])
     diffs = entity.get('differenciateurs') or []
     dh = ''
     if diffs:
-        dh = '<table class="t"><thead><tr><th>Différenciateur</th><th>Preuve</th><th>Statut</th></tr></thead><tbody>'
+        dh = '<table class="t"><thead><tr><th>Alleinstellungsmerkmal</th><th>Nachweis</th><th>Status</th></tr></thead><tbody>'
         for d in diffs:
             st = (d.get('statut') or '').strip()
-            col = C['bad'] if 'NON' in st.upper() or 'PRODUIRE' in st.upper() else C['good']
+            col = C['bad'] if any(m in st.upper() for m in ('NICHT', 'ERSTELLEN', 'NON', 'PRODUIRE')) else C['good']
             dh += (f'<tr><td>{esc(d.get("claim"))}</td><td class="muted">{esc(d.get("preuve"))}</td>'
-                   f'<td>{chip(st or "n/d", col)}</td></tr>')
+                   f'<td>{chip(st or "k. A.", col)}</td></tr>')
         dh += '</tbody></table>'
     lim = entity.get('limites') or []
     lh = ('<ul class="ul">' + ''.join(f'<li>{esc(x)}</li>' for x in lim) + '</ul>') if lim else ''
-    entity_html = (f'<div class="card"><h3>Entité</h3><div class="fields">{ent_rows}</div></div>'
-                   + (f'<div class="card"><h3>Différenciateurs et preuves</h3>{dh}</div>' if dh else '')
-                   + (f'<div class="card"><h3>Limites assumées</h3>{lh}</div>' if lh else ''))
+    entity_html = (f'<div class="card"><h3>Entität</h3><div class="fields">{ent_rows}</div></div>'
+                   + (f'<div class="card"><h3>Alleinstellungsmerkmale und Nachweise</h3>{dh}</div>' if dh else '')
+                   + (f'<div class="card"><h3>Offen benannte Grenzen</h3>{lh}</div>' if lh else ''))
 else:
-    entity_html = missing('Carte d\'entité', 'Renseigner data/entity.json (phase 1).')
+    entity_html = missing('Entitätskarte', 'data/entity.json ausfüllen (Phase 1).')
 
 
 def table(rows, cols, cellfn=None, searchkeys=None, filters=None):
-    """cols: [(clé, libellé)] ; cellfn(clé, valeur, ligne) -> html ou None."""
+    """cols: [(Schlüssel, Beschriftung)]; cellfn(Schlüssel, Wert, Zeile) -> HTML oder None."""
     if rows is None:
         return None
     head = ''.join(f'<th>{esc(l)}</th>' for _, l in cols)
@@ -197,7 +206,7 @@ def table(rows, cols, cellfn=None, searchkeys=None, filters=None):
         for k, _ in cols:
             v = (r.get(k) or '').strip()
             cell = cellfn(k, v, r) if cellfn else None
-            dash = '<span class="muted">n/d</span>'
+            dash = '<span class="muted">k. A.</span>'
             tds.append('<td>' + (cell if cell is not None else (esc(v) or dash)) + '</td>')
         blob = ' '.join((r.get(k) or '') for k in (searchkeys or [c for c, _ in cols])).lower()
         attrs = ''.join(f' data-{f}="{esc((r.get(f) or "").strip().lower())}"' for f in (filters or []))
@@ -208,7 +217,7 @@ def table(rows, cols, cellfn=None, searchkeys=None, filters=None):
 
 def qcell(k, v, r):
     if k == 'priorite':
-        return chip(v or 'n/d', PRIO.get(v.upper(), C['faint']))
+        return chip(v or 'k. A.', PRIO.get(v.upper(), C['faint']))
     if k == 'brand_fit':
         try:
             n = float(v)
@@ -221,67 +230,67 @@ def qcell(k, v, r):
 
 
 q_html = table(queries,
-               [('query', 'Requête'), ('intention', 'Intention'), ('priorite', 'Priorité'),
-                ('brand_fit', 'Adéquation'), ('chemin_citation', 'Chemin de citation'),
-                ('type_page', 'Module'), ('cluster', 'Cluster')],
+               [('query', 'Anfrage'), ('intention', 'Intention'), ('priorite', 'Priorität'),
+                ('brand_fit', 'Passung'), ('chemin_citation', 'Zitationsweg'),
+                ('type_page', 'Modul'), ('cluster', 'Cluster')],
                qcell, ['query', 'intention', 'cluster', 'type_page'],
                ['priorite', 'intention']) or missing(
-    'Univers de requêtes', 'Produire data/queries.csv (phase 2).')
+    'Anfrage-Universum', 'data/queries.csv erstellen (Phase 2).')
 
 
 def pcell(k, v, r):
     if k == 'priorite':
-        return chip(v or 'n/d', PRIO.get(v.upper(), C['faint']))
+        return chip(v or 'k. A.', PRIO.get(v.upper(), C['faint']))
     if k == 'bloque_par':
-        return chip(v, C['warn']) if bloquant(v) else f'<span class="muted">{esc(v) or "aucun"}</span>'
+        return chip(v, C['warn']) if bloquant(v) else f'<span class="muted">{esc(v) or "keine"}</span>'
     if k in ('impact', 'effort') and v:
         return f'<span class="bn">{esc(v)}</span>'
     return None
 
 
 p_html = table(pages,
-               [('titre', 'Page'), ('type', 'Module'), ('cluster', 'Cluster'),
-                ('requete_cible', 'Requête cible'), ('priorite', 'Priorité'),
-                ('impact', 'Impact'), ('effort', 'Effort'),
-                ('preuves_requises', 'Preuve requise'), ('bloque_par', 'Bloqué par'),
-                ('statut', 'Statut')],
+               [('titre', 'Seite'), ('type', 'Modul'), ('cluster', 'Cluster'),
+                ('requete_cible', 'Zielanfrage'), ('priorite', 'Priorität'),
+                ('impact', 'Wirkung'), ('effort', 'Aufwand'),
+                ('preuves_requises', 'Erforderlicher Nachweis'), ('bloque_par', 'Blockiert durch'),
+                ('statut', 'Status')],
                pcell, ['titre', 'type', 'cluster', 'requete_cible', 'statut'],
                ['priorite', 'type', 'statut']) or missing(
-    'Portefeuille de contenus', 'Produire data/pages.csv (phases 4 et 17).')
+    'Inhaltsportfolio', 'data/pages.csv erstellen (Phasen 4 und 17).')
 
 
 def prcell(k, v, r):
     if k == 'confiance':
-        return chip(v or 'n/d', CONF.get(v.lower(), C['faint']))
+        return chip(v or 'k. A.', CONF.get(v.lower(), C['faint']))
     if k == 'type':
-        col = C['accent'] if 'tier' in v.lower() or 'third' in v.lower() else C['faint']
-        return chip(v or 'n/d', col)
+        col = C['accent'] if tierce(v) else C['faint']
+        return chip(v or 'k. A.', col)
     if k == 'source' and (r.get('url_source') or '').strip():
         return f'<a href="{esc(r["url_source"])}" target="_blank" rel="noopener">{esc(v or r["url_source"])}</a>'
     return None
 
 
 pr_html = table(proof,
-                [('affirmation', 'Affirmation'), ('page', 'Page'), ('source', 'Source'),
-                 ('type', 'Type'), ('confiance', 'Confiance'), ('risque', 'Risque'),
-                 ('action', 'Action')],
+                [('affirmation', 'Aussage'), ('page', 'Seite'), ('source', 'Quelle'),
+                 ('type', 'Typ'), ('confiance', 'Vertrauen'), ('risque', 'Risiko'),
+                 ('action', 'Maßnahme')],
                 prcell, ['affirmation', 'page', 'source', 'action'],
                 ['confiance', 'type']) or missing(
-    'Proof Map', 'Produire data/proof.csv (phases 7 et 8).')
+    'Proof Map', 'data/proof.csv erstellen (Phasen 7 und 8).')
 
 a_html = table(authority,
-               [('cible', 'Cible'), ('type', 'Type'), ('pourquoi', 'Pourquoi elle est pertinente'),
-                ('sujet', 'Sujet'), ('preuve_a_fournir', 'Preuve à fournir'),
-                ('angle', 'Angle'), ('statut', 'Statut')],
+               [('cible', 'Ziel'), ('type', 'Typ'), ('pourquoi', 'Warum es relevant ist'),
+                ('sujet', 'Thema'), ('preuve_a_fournir', 'Zu liefernder Nachweis'),
+                ('angle', 'Ansatz'), ('statut', 'Status')],
                None, ['cible', 'type', 'sujet', 'angle'], ['type', 'statut']) or missing(
-    'Plan d\'autorité tierce', 'Produire data/authority.csv (phase 10).')
+    'Plan für Autorität durch Dritte', 'data/authority.csv erstellen (Phase 10).')
 
 as_html = table(assets,
-                [('nom', 'Actif'), ('question', 'Question à laquelle il répond'),
-                 ('dataset', 'Jeu de données'), ('methodologie', 'Méthodologie'),
-                 ('frequence', 'Fréquence'), ('angle_presse', 'Angle presse'),
-                 ('statut', 'Statut')], None, None, ['statut'])
-auth_html = a_html + ('<h3 class="sec">Actifs de données</h3>' + as_html if as_html else '')
+                [('nom', 'Asset'), ('question', 'Beantwortete Frage'),
+                 ('dataset', 'Datensatz'), ('methodologie', 'Methodik'),
+                 ('frequence', 'Intervall'), ('angle_presse', 'Presseansatz'),
+                 ('statut', 'Status')], None, None, ['statut'])
+auth_html = a_html + ('<h3 class="sec">Daten-Assets</h3>' + as_html if as_html else '')
 
 
 def vcell(k, v, r):
@@ -297,26 +306,26 @@ def vcell(k, v, r):
 
 
 v_html = table(visib,
-               [('query', 'Requête'), ('moteur', 'Moteur'), ('mentionnee', 'Mentionnée'),
-                ('recommandee', 'Recommandée'), ('citee', 'Citée en source'),
-                ('position', 'Position'), ('sources_citees', 'Sources citées à la place'),
-                ('runs', 'Relevés'), ('date', 'Date')],
+               [('query', 'Anfrage'), ('moteur', 'Suchmaschine'), ('mentionnee', 'Erwähnt'),
+                ('recommandee', 'Empfohlen'), ('citee', 'Als Quelle zitiert'),
+                ('position', 'Position'), ('sources_citees', 'Stattdessen zitierte Quellen'),
+                ('runs', 'Erhebungen'), ('date', 'Datum')],
                vcell, ['query', 'moteur', 'sources_citees'], ['moteur']) or missing(
-    'Visibilité dans les réponses IA',
-    'Aucun relevé (30 relevés minimum par requête et par moteur, coût à valider avant). '
-    'Tant qu\'il n\'y a pas de relevé, aucun chiffre de visibilité ne doit être présenté.')
+    'Sichtbarkeit in KI-Antworten',
+    'Keine Erhebung (mindestens 30 Erhebungen je Anfrage und Suchmaschine, Kosten vorab freigeben). '
+    'Solange keine Erhebung vorliegt, darf keine Sichtbarkeitszahl genannt werden.')
 
 if visib:
-    v_html = ('<div class="note">Un taux ne vaut que sur 30 relevés minimum par requête '
-              'et par moteur. Les lignes en rouge dans la colonne « Relevés » sont sous ce seuil : '
-              'ce ne sont pas des échantillons crédibles.</div>' + v_html)
+    v_html = ('<div class="note">Eine Quote ist erst ab 30 Erhebungen je Anfrage und '
+              'Suchmaschine aussagekräftig. Rote Werte in der Spalte „Erhebungen“ liegen darunter: '
+              'Das sind keine belastbaren Stichproben.</div>' + v_html)
 
-TABS = [('synthese', 'Synthèse', entity_html),
-        ('requetes', 'Requêtes', q_html),
-        ('pages', 'Pages', p_html),
-        ('preuves', 'Preuves', pr_html),
-        ('autorite', 'Autorité', auth_html),
-        ('visibilite', 'Visibilité IA', v_html)]
+TABS = [('synthese', 'Zusammenfassung', entity_html),
+        ('requetes', 'Anfragen', q_html),
+        ('pages', 'Seiten', p_html),
+        ('preuves', 'Nachweise', pr_html),
+        ('autorite', 'Autorität', auth_html),
+        ('visibilite', 'KI-Sichtbarkeit', v_html)]
 
 tabs_nav = ''.join(
     f'<button class="tab{" active" if i == 0 else ""}" data-t="{t}">{esc(l)}</button>'
@@ -326,9 +335,9 @@ tabs_body = ''.join(
     for i, (t, l, c) in enumerate(TABS))
 
 HTML = f"""<!doctype html>
-<html lang="fr"><head><meta charset="utf-8">
+<html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stratégie GEO · {esc(BRAND)}</title>
+<title>GEO-Strategie · {esc(BRAND)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -398,15 +407,15 @@ footer{{margin-top:44px;padding-top:18px;border-top:1px solid {C['line']};
 </style></head><body>
 <div class="wrap">
 <header>
-  <h1>Stratégie GEO · {esc(BRAND)}</h1>
-  <div class="sub">Univers de requêtes, portefeuille de contenus, preuves, autorité tierce et visibilité dans les réponses génératives.</div>
-  <div class="mono">Généré le {date.today().strftime('%d/%m/%Y')}{' · ' + esc(ROOT)}</div>
+  <h1>GEO-Strategie · {esc(BRAND)}</h1>
+  <div class="sub">Anfrage-Universum, Inhaltsportfolio, Nachweise, Autorität durch Dritte und Sichtbarkeit in generierten Antworten.</div>
+  <div class="mono">Erstellt am {date.today().strftime('%d.%m.%Y')}{' · ' + esc(ROOT)}</div>
 </header>
 <div class="kpis">{kpi_html}</div>
 <nav>{tabs_nav}</nav>
-<div class="toolbar"><input class="q" type="search" placeholder="Rechercher dans le tableau affiché…"></div>
+<div class="toolbar"><input class="q" type="search" placeholder="In der angezeigten Tabelle suchen…"></div>
 {tabs_body}
-<footer>Les cases vides sont des relevés manquants, pas des zéros. Aucun chiffre de visibilité n'est affiché sans relevé réel (30 minimum par requête et par moteur).</footer>
+<footer>Leere Felder sind fehlende Erhebungen, keine Nullwerte. Ohne reale Erhebung wird keine Sichtbarkeitszahl angezeigt (mindestens 30 je Anfrage und Suchmaschine).</footer>
 </div>
 <script>
 const panes=[...document.querySelectorAll('.pane')];
@@ -448,8 +457,8 @@ present = [n for n, v in [('entity.json', entity), ('queries.csv', queries), ('p
 absent = [n for n, v in [('entity.json', entity), ('queries.csv', queries), ('pages.csv', pages),
                          ('proof.csv', proof), ('authority.csv', authority),
                          ('data_assets.csv', assets), ('visibility.csv', visib)] if not v]
-print(f'Dashboard écrit : {OUT}')
-print(f'  présents : {", ".join(present) or "aucun"}')
+print(f'Dashboard geschrieben: {OUT}')
+print(f'  vorhanden: {", ".join(present) or "keine"}')
 if absent:
-    print(f'  manquants (affichés comme non relevés) : {", ".join(absent)}')
+    print(f'  fehlend (als nicht erhoben angezeigt): {", ".join(absent)}')
 

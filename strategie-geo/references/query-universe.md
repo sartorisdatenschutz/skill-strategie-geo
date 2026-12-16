@@ -1,157 +1,157 @@
-# Périmètre et provenance — nouvelles missions
+# Umfang und Herkunft — neue Aufträge
 
-Les amorces ci-dessous servent à explorer. Une formulation générée reste une hypothèse, même si elle semble naturelle. Une page concurrente ne prouve pas qu’un acheteur a posé la question. Conserver original, extrait, source, date, périmètre et statut. Distinguer groupes sémantiques hypothétiques et partage de SERP réellement vérifié. Le contrat commun remplace le score `brand_fit` par les trois critères justifiés, la faisabilité et les moyens. Les indications de chemin de citation ci-dessous sont des hypothèses à confronter aux réponses collectées, pas des mécanismes établis ni des délais garantis.
+Die folgenden Startmuster dienen der Exploration. Eine generierte Formulierung bleibt eine Hypothese, auch wenn sie natürlich wirkt. Eine Wettbewerberseite belegt nicht, dass ein Käufer die Frage gestellt hat. Original, Auszug, Quelle, Datum, Umfang und Status festhalten. Hypothetische semantische Gruppen von tatsächlich geprüfter SERP-Überschneidung unterscheiden. Der gemeinsame Vertrag ersetzt den Score `brand_fit` durch die drei begründeten Kriterien, die Machbarkeit und die Mittel. Die folgenden Angaben zum Zitationsweg sind Hypothesen, die mit den erhobenen Antworten abzugleichen sind, keine gesicherten Mechanismen und keine garantierten Fristen.
 
-# Query Universe : les 9 familles, les amorces, le filtre
+# Query Universe: die 9 Familien, die Startmuster, der Filter
 
-## Principe
+## Grundsatz
 
-On génère **par intention, puis on classe**. Jamais l'inverse. Partir des catégories produit des étiquettes de stratégie, pas des requêtes : des libellés que personne ne tape et que personne ne pose.
+Man generiert **nach Intention und ordnet danach ein**. Niemals umgekehrt. Wer von Kategorien ausgeht, erhält Strategie-Etiketten statt Anfragen: Bezeichnungen, die niemand eintippt und niemand fragt.
 
-Chaque requête est écrite deux fois quand les deux formes diffèrent :
+Jede Anfrage wird zweimal geschrieben, wenn sich die beiden Formen unterscheiden:
 
-- **forme tapée** : ce qu'un humain écrit dans Google, courte, sans verbe ;
-- **forme posée** : ce qu'un humain écrit à une IA, une phrase complète avec sa contrainte.
+- **getippte Form**: was ein Mensch bei Google eingibt, kurz, ohne Verb;
+- **gefragte Form**: was ein Mensch einer KI schreibt, ein ganzer Satz mit seiner Einschränkung.
 
-Exemple : `outil prise de notes ia france` et « Quel outil de prise de notes IA est hébergé en France ? ». La seconde peut valoir zéro au Keyword Planner et beaucoup en réponse générée.
+Beispiel: `ki notiz tool deutschland` und „Welches KI-Notiztool wird in Deutschland gehostet?“. Die zweite Form kann im Keyword Planner null wert sein und in generierten Antworten viel.
 
-## Les 9 familles et leurs amorces
+## Die 9 Familien und ihre Startmuster
 
-### A. Générique
-La catégorie seule, sans contrainte.
+### A. Generisch
+Nur die Kategorie, ohne Einschränkung.
 ```
-meilleur [catégorie]
-[catégorie] IA
-logiciel [problème]
-outil [problème]
-solution [problème]
-top [catégorie]
+beste [Kategorie]
+[Kategorie] KI
+Software [Problem]
+Tool [Problem]
+Lösung [Problem]
+top [Kategorie]
 ```
-Chemin de citation : mémoire du modèle. Ne se gagne pas par une page.
+Zitationsweg: Gedächtnis des Modells. Lässt sich nicht durch eine Seite gewinnen.
 
-### B. Problème
-Le problème avant la solution. L'acheteur ne connaît pas encore la catégorie.
+### B. Problem
+Das Problem vor der Lösung. Der Käufer kennt die Kategorie noch nicht.
 ```
-comment [résoudre problème]
-outil pour [problème]
-automatiser [processus]
-réduire [coût / temps / erreur]
-remplacer [processus manuel]
-arrêter de [tâche pénible]
-```
-
-### C. Cas d'usage
-Le persona, le secteur, la taille.
-```
-[catégorie] pour commerciaux
-[catégorie] pour RH
-[catégorie] pour agences
-[catégorie] pour PME
-[catégorie] pour grands comptes
-[catégorie] pour [secteur régulé]
+wie [Problem lösen]
+Tool für [Problem]
+[Prozess] automatisieren
+[Kosten / Zeit / Fehler] reduzieren
+[manuellen Prozess] ersetzen
+nicht mehr [lästige Aufgabe]
 ```
 
-### D. Fonctionnalité
-La capacité précise recherchée.
+### C. Anwendungsfall
+Persona, Branche, Größe.
 ```
-outil avec [fonctionnalité]
-logiciel permettant [fonctionnalité]
-[fonctionnalité] automatique
-meilleur outil pour [fonctionnalité]
-```
-
-### E. Intégration
-L'outil déjà en place dans la pile de l'acheteur.
-```
-[catégorie] + [CRM]
-intégration [outil] [catégorie]
-[catégorie] compatible [outil]
-connecter [catégorie] à [outil]
-```
-Chemin de citation : page de l'éditeur. C'est la famille où une page bien faite se fait citer le plus vite, parce que peu de monde documente l'intégration en détail.
-
-### F. Géographique et réglementaire
-La contrainte de territoire ou de droit. Souvent sans volume Google, souvent très posée aux IA.
-```
-meilleur [catégorie] en [pays]
-[catégorie] français / européen
-[catégorie] conforme [réglementation]
-[catégorie] hébergé en [pays]
-[catégorie] certifié [norme]
+[Kategorie] für Vertriebsmitarbeiter
+[Kategorie] für HR
+[Kategorie] für Agenturen
+[Kategorie] für KMU
+[Kategorie] für Großunternehmen
+[Kategorie] für [regulierte Branche]
 ```
 
-### G. Comparatif
-Deux noms dans la même requête.
+### D. Funktion
+Die genau gesuchte Fähigkeit.
+```
+Tool mit [Funktion]
+Software, die [Funktion] ermöglicht
+[Funktion] automatisch
+bestes Tool für [Funktion]
+```
+
+### E. Integration
+Das Tool, das der Käufer bereits im Einsatz hat.
+```
+[Kategorie] + [CRM]
+Integration [Tool] [Kategorie]
+[Kategorie] kompatibel mit [Tool]
+[Kategorie] mit [Tool] verbinden
+```
+Zitationsweg: Anbieterseite. In dieser Familie wird eine gut gemachte Seite am schnellsten zitiert, weil nur wenige die Integration ausführlich dokumentieren.
+
+### F. Geografisch und regulatorisch
+Die Einschränkung durch Gebiet oder Recht. Oft ohne Google-Volumen, oft intensiv bei KI gefragt.
+```
+beste [Kategorie] in [Land]
+[Kategorie] deutsch / europäisch
+[Kategorie] konform mit [Vorschrift]
+[Kategorie] gehostet in [Land]
+[Kategorie] zertifiziert nach [Norm]
+```
+
+### G. Vergleich
+Zwei Namen in derselben Anfrage.
 ```
 [A] vs [B]
-[A] ou [B]
-différence entre [A] et [B]
+[A] oder [B]
+Unterschied zwischen [A] und [B]
 ```
 
 ### H. Alternative
-Le remplacement d'un outil en place.
+Der Ersatz eines vorhandenen Tools.
 ```
-alternative à [outil]
-meilleure alternative à [outil]
-remplacer [outil]
-équivalent [outil] en [pays]
-```
-
-### I. Transactionnel
-Le prix et l'achat.
-```
-prix [catégorie]
-[produit] tarifs
-combien coûte [catégorie]
-[catégorie] gratuit
-[catégorie] pour entreprise
+Alternative zu [Tool]
+beste Alternative zu [Tool]
+[Tool] ersetzen
+[Tool] Pendant in [Land]
 ```
 
-### J. Éducatif
-Le concept, en amont de tout achat.
+### I. Transaktional
+Preis und Kauf.
 ```
-qu'est-ce qu'un [concept]
-comment fonctionne [concept]
-avantages [concept]
-[concept] vs [concept]
+Preis [Kategorie]
+[Produkt] Preise
+was kostet [Kategorie]
+[Kategorie] kostenlos
+[Kategorie] für Unternehmen
 ```
-Chemin de citation : autorité. Sert l'entité et le maillage, pas la conversion.
 
-## Le filtre de requêtabilité humaine, bloquant
+### J. Erklärend
+Das Konzept, noch vor jedem Kauf.
+```
+was ist [Konzept]
+wie funktioniert [Konzept]
+Vorteile [Konzept]
+[Konzept] vs [Konzept]
+```
+Zitationsweg: Autorität. Dient der Entität und der Verlinkung, nicht der Conversion.
 
-Une requête ne passe que si elle coche les trois :
+## Der Filter auf menschliche Fragbarkeit, blockierend
 
-1. **Un humain la taperait ou la poserait telle quelle.** Test : la lire à voix haute. Si elle sonne comme un intitulé de rubrique, elle est rejetée.
-2. **Elle porte une intention identifiable.** On sait ce que la personne veut obtenir en la posant.
-3. **Elle n'a pas été fabriquée pour remplir une famille.** Une famille qui n'a que trois requêtes réelles reste à trois.
+Eine Anfrage besteht nur, wenn sie alle drei Punkte erfüllt:
 
-Rejets typiques : « solution innovante de [catégorie] », « [catégorie] nouvelle génération », « optimiser sa [catégorie] », « [catégorie] pour professionnels exigeants ». Ce sont des étiquettes, pas des requêtes.
+1. **Ein Mensch würde sie genau so eintippen oder stellen.** Test: laut vorlesen. Klingt sie wie eine Rubrikenüberschrift, wird sie verworfen.
+2. **Sie trägt eine erkennbare Intention.** Es ist klar, was die Person mit der Frage erreichen will.
+3. **Sie wurde nicht erfunden, um eine Familie zu füllen.** Eine Familie mit nur drei realen Anfragen bleibt bei drei.
 
-## Où trouver les requêtes réelles avant d'en inventer
+Typische Ablehnungen: „innovative Lösung für [Kategorie]“, „[Kategorie] der nächsten Generation“, „[Kategorie] optimieren“, „[Kategorie] für anspruchsvolle Profis“. Das sind Etiketten, keine Anfragen.
 
-Par ordre de fiabilité :
+## Wo reale Anfragen zu finden sind, bevor man welche erfindet
 
-1. **Search Console du client** : ce qui génère déjà des impressions, y compris sans clic.
-2. **Sources internes** : tickets de support, transcripts de démonstration, questions des rendez-vous commerciaux. C'est là qu'on trouve les mots exacts des acheteurs et leurs objections.
-3. **People Also Ask et suggestions** de la catégorie.
-4. **Reddit et forums** du secteur : les verbatims donnent la formulation naturelle.
-5. **Pages déjà positionnées** sur la catégorie : les questions qu'elles traitent.
-6. **Keyword Planner** pour confirmer ou infirmer un volume, jamais pour générer la liste.
+Nach Zuverlässigkeit geordnet:
 
-Une requête qui ne vient d'aucune de ces six sources est signalée comme inférée dans le livrable.
+1. **Search Console des Kunden**: was bereits Impressionen erzeugt, auch ohne Klick.
+2. **Interne Quellen**: Support-Tickets, Transkripte von Demos, Fragen aus Vertriebsterminen. Hier finden sich die genauen Worte der Käufer und ihre Einwände.
+3. **People Also Ask und Vorschläge** zur Kategorie.
+4. **Reddit und Foren** der Branche: Die Originalzitate liefern die natürliche Formulierung.
+5. **Bereits platzierte Seiten** zur Kategorie: die Fragen, die sie behandeln.
+6. **Keyword Planner**, um ein Volumen zu bestätigen oder zu widerlegen, niemals um die Liste zu generieren.
 
-## Colonnes du fichier `data/queries.csv`
+Eine Anfrage, die aus keiner dieser sechs Quellen stammt, wird im Ergebnis als abgeleitet gekennzeichnet.
 
-Format CSV historique. Les nouvelles missions utilisent `data/opportunites-business.json` (méthode commune) ; ce CSV reste une annexe sans valeur de sélection autonome :
+## Spalten der Datei `data/queries.csv`
+
+Historisches CSV-Format. Neue Aufträge verwenden `data/opportunites-business.json` (gemeinsame Methode); diese CSV bleibt ein Anhang ohne eigenständigen Auswahlwert:
 
 ```
 query,intention,priorite,chemin_citation,type_page,cluster,justification
 ```
 
-Deux colonnes facultatives que le dashboard ignore mais qui servent à la relecture : `forme_posee` (la phrase complète telle qu'on la pose à une IA) et `source` (d'où vient la requête, parmi les six sources ci-dessus).
+Zwei optionale Spalten, die das Dashboard ignoriert, die aber beim Gegenlesen helfen: `forme_posee` (der vollständige Satz, wie er einer KI gestellt wird) und `source` (woher die Anfrage stammt, aus den sechs oben genannten Quellen).
 
-`chemin_citation` prend trois valeurs : `recherche_directe`, `memoire_modele`, `page_editeur`. C'est cette colonne qui commande l'action, pas la priorité seule. Une requête en `memoire_modele` ne se traite pas par une page, et il faut le dire au client plutôt que de lui vendre un article.
+`chemin_citation` nimmt drei Werte an: `recherche_directe` (direkte Suche), `memoire_modele` (Gedächtnis des Modells), `page_editeur` (Anbieterseite). Diese Spalte bestimmt die Maßnahme, nicht die Priorität allein. Eine Anfrage mit `memoire_modele` wird nicht durch eine Seite bearbeitet, und das ist dem Kunden zu sagen, statt ihm einen Artikel zu verkaufen.
 
-## Réserve à écrire dans tout livrable
+## In jedes Ergebnis aufzunehmender Vorbehalt
 
-Le Keyword Planner regroupe les requêtes et coupe la longue traîne sous son seuil de report. « Aucune donnée » ne veut pas dire zéro recherche. La Search Console décrit la demande sur laquelle ce site apparaît, dans les limites de son export ; elle ne décrit pas toute la demande du marché. Quand l'accès n'est pas ouvert, l'écrire, avec la date de la demande.
+Der Keyword Planner fasst Anfragen zusammen und schneidet den Long Tail unterhalb seiner Meldeschwelle ab. „Keine Daten“ bedeutet nicht null Suchanfragen. Die Search Console beschreibt die Nachfrage, bei der diese Website erscheint, in den Grenzen ihres Exports; sie beschreibt nicht die gesamte Nachfrage des Marktes. Ist der Zugang nicht freigegeben, dies vermerken, mit dem Datum der Anfrage.
